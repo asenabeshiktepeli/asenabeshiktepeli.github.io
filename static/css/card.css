@@ -1,0 +1,221 @@
+/* /card/ only (digital business card): "Neon Glass" look on a dark page, one phone screen.
+   Classes use "bcard-" ("card" is already a shared class in style.css). Styling only: texts,
+   links, buttons and GoatCounter events live in templates/card.html and content.yaml.
+   Contrast was measured on the rendered page (see the numbers next to each colour).
+   Works without JavaScript; the only motion is the site's short hover transitions, which the
+   reduced-motion block in style.css already turns off. */
+
+/* ---------- Page: deep navy to near black, soft neon glows in the corners ---------- */
+
+/* The light aurora, the grain and the white page of the rest of the site are off here */
+body::before,
+body::after {
+  display: none;
+}
+
+html::before {
+  opacity: 0.03;   /* keep a trace of the grain */
+}
+
+body {
+  background-color: #050816;
+  background-image:
+    radial-gradient(42vmax 38vmax at 0% 0%, rgba(34, 211, 238, 0.22), transparent 70%),
+    radial-gradient(40vmax 36vmax at 100% 12%, rgba(167, 139, 250, 0.22), transparent 70%),
+    radial-gradient(44vmax 40vmax at 100% 100%, rgba(244, 114, 182, 0.18), transparent 70%),
+    radial-gradient(36vmax 32vmax at 0% 100%, rgba(129, 140, 248, 0.16), transparent 70%),
+    linear-gradient(160deg, #0b1533 0%, #070b1f 55%, #03040c 100%);
+  background-attachment: fixed;
+  color: #e6f4ff;
+}
+
+.bcard-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 20px 16px;
+}
+
+/* ---------- Glass card ---------- */
+
+.bcard {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(10, 16, 38, 0.92);   /* solid fallback when backdrop-filter is not supported */
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(34, 211, 238, 0.16),
+    0 0 90px rgba(167, 139, 250, 0.14);
+  text-align: center;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .bcard {
+    background: rgba(10, 16, 38, 0.6);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+/* Clear focus ring on the dark card (light cyan, 12:1 on the card) */
+.bcard :focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+/* The AB mark is drawn in dark navy: it sits on a small white tile */
+.bcard-brand {
+  display: inline-flex;
+  padding: 6px 9px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+}
+
+/* Name: cyan -> violet -> pink gradient text (plain light text where clipping is not supported) */
+.bcard-name {
+  margin-top: 4px;
+  color: #e6f4ff;
+  font-size: clamp(1.75rem, 7.6vw, 2.125rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bcard-name {
+    background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 52%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.bcard-title {
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.bcard-line {
+  color: #cfe3f5;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---------- Buttons: glass with thin glowing borders ---------- */
+
+.bcard-actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.bcard-btn {
+  width: 100%;
+}
+
+.bcard .btn-ghost {
+  border-color: rgba(103, 232, 249, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6f4ff;
+  box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.05) inset, 0 0 12px rgba(34, 211, 238, 0.12);
+}
+
+.bcard .btn-ghost:hover,
+.bcard .btn-ghost:focus-visible {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.12);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.2) inset, 0 0 20px rgba(34, 211, 238, 0.35);
+}
+
+/* Primary: cyan -> violet fill with dark text (dark text gives the higher contrast on both ends) */
+.bcard .btn-primary {
+  border-color: transparent;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  color: #06081a;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35), 0 0 36px rgba(167, 139, 250, 0.25);
+}
+
+.bcard .btn-primary:hover,
+.bcard .btn-primary:focus-visible {
+  background: linear-gradient(90deg, #67e8f9, #c4b5fd);
+  color: #06081a;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.5), 0 0 48px rgba(167, 139, 250, 0.35);
+}
+
+/* GitHub and Upwork side by side (two columns), so six buttons fit one phone screen */
+.bcard-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Address under "Email me": a small plain mailto: link for visitors who don't use Gmail */
+.bcard-copy {
+  margin-top: -4px;
+}
+
+.bcard-email {
+  color: #e6f4ff;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(103, 232, 249, 0.6);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bcard-email:hover {
+  color: #fff;
+  text-decoration-color: #67e8f9;
+}
+
+/* ---------- QR: black on a solid white rounded tile with a quiet margin (never tinted) ---------- */
+
+.bcard-qr {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.bcard-qr img {
+  width: 132px;
+  height: auto;
+  padding: 6px;                 /* on top of the quiet zone inside the PNG */
+  border-radius: 14px;
+  background: #fff;
+  image-rendering: pixelated;   /* keep the modules sharp when scaled */
+}
+
+.bcard-qr figcaption {
+  color: #cfe3f5;
+  font-size: 0.8125rem;
+}
+
+/* Short phones: a little tighter so everything fits one screen */
+@media (max-height: 700px) {
+  .bcard {
+    gap: 8px;
+    padding: 18px 16px;
+  }
+
+  .bcard-actions,
+  .bcard-pair {
+    gap: 8px;
+  }
+
+  .bcard-qr img {
+    width: 108px;
+  }
+}

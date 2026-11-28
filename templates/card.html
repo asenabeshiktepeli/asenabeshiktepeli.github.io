@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{# /card/: digital business card (one phone screen). Texts: content.yaml "card".
+   Contact details come from contact.* and meta.url only. No page script.
+   GoatCounter click events: card-view-work, card-linkedin, card-github, card-upwork, card-email, card-save-contact. #}
+{% set c = card %}
+{% set site_url = (meta.url or "").rstrip("/") ~ "/" %}
+
+{% block head_end %}
+  <link rel="stylesheet" href="{{ root }}static/css/card.css">
+{% endblock %}
+
+{% block body %}
+<main class="bcard-page">
+  <div class="bcard">
+    <a class="bcard-brand" href="{{ root }}" translate="no" aria-label="{{ nav.brand }} – homepage">{{ m.brand_mark() }}</a>
+
+    <h1 class="bcard-name" translate="no">{{ c.name }}</h1>
+    {% if c.title %}<p class="bcard-title">{{ c.title }}</p>{% endif %}
+    {% if c.line %}<p class="bcard-line">{{ c.line }}</p>{% endif %}
+
+    <div class="bcard-actions">
+      {% if c.work_label %}
+      <a class="btn btn-primary btn-lg bcard-btn" href="{{ root }}"
+         data-goatcounter-click="card-view-work" data-goatcounter-title="View my work (card)">{{ c.work_label }} <span class="btn-arrow" aria-hidden="true">→</span></a>
+      {% endif %}
+      {% if contact.linkedin and c.linkedin_label %}
+      <a class="btn btn-ghost btn-lg bcard-btn" href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer"
+         data-goatcounter-click="card-linkedin" data-goatcounter-title="LinkedIn (card)">{{ c.linkedin_label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      {% endif %}
+      {# GitHub and Upwork share one row (two columns) so six buttons still fit one phone screen #}
+      {% if (contact.github and c.github_label) or (contact.upwork and c.upwork_label) %}
+      <div class="bcard-pair">
+        {% if contact.github and c.github_label %}
+        <a class="btn btn-ghost btn-lg bcard-btn" href="{{ contact.github }}" target="_blank" rel="noopener noreferrer"
+           data-goatcounter-click="card-github" data-goatcounter-title="GitHub (card)">{{ c.github_label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        {% endif %}
+        {% if contact.upwork and c.upwork_label %}
+        <a class="btn btn-ghost btn-lg bcard-btn" href="{{ contact.upwork }}" target="_blank" rel="noopener noreferrer"
+           data-goatcounter-click="card-upwork" data-goatcounter-title="Upwork (card)">{{ c.upwork_label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if contact.email and c.email_label %}
+      {# Gmail compose in a new tab; the address under it is a plain mailto: link for other mail apps #}
+      <a class="btn btn-ghost btn-lg bcard-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to={{ contact.email }}" target="_blank" rel="noopener noreferrer"
+         data-goatcounter-click="card-email" data-goatcounter-title="Email (card)">{{ c.email_label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Gmail in a new tab)</span></a>
+      <p class="bcard-copy"><a class="bcard-email" href="mailto:{{ contact.email }}" translate="no">{{ contact.email }}</a></p>
+      {% endif %}
+      {% if c.vcard and c.save_label %}
+      <a class="btn btn-ghost btn-lg bcard-btn bcard-save" href="{{ root }}{{ c.vcard }}" download="{{ c.vcard.split('/')[-1] }}" type="text/vcard"
+         data-goatcounter-click="card-save-contact" data-goatcounter-title="Save contact (card)">{{ c.save_label }} <span aria-hidden="true">↓</span></a>
+      {% endif %}
+    </div>
+
+    {% if c.qr %}
+    {% set qr_size = c.qr | image_size %}
+    <figure class="bcard-qr">
+      <img src="{{ root }}{{ c.qr }}" alt="{{ c.qr_alt }}" width="{{ qr_size[0] }}" height="{{ qr_size[1] }}" decoding="async">
+      <figcaption translate="no">{{ site_url | display_url }}</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
