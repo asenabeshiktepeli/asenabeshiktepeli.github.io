@@ -1,0 +1,200 @@
+/* /cleanup-demo/ only: loaded after ai-ready.css. Classes use the "cd-" prefix.
+   Colours come from style.css; flagged rows: --text on #fef3f2 (17:1), mark #b42318 (6.05:1). */
+
+/* The intro text is as wide as on /ai-ready/ and reaches the violet hero blob of style.css;
+   fainter blobs on this page keep --muted text above 4.5:1 (same as /support-quality-lab/). */
+body::before {
+  opacity: 0.45;
+}
+
+/* minmax(0, 1fr): the unwrapped text box and the table must not widen the column past the screen */
+.cd-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.cd-demo > * {
+  min-width: 0;
+}
+
+.cd-label {
+  font-weight: 600;
+}
+
+.cd-hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.cd-input {
+  width: 100%;
+  min-height: 16rem;
+  padding: 12px 14px;
+  border: 1px solid var(--faint);   /* 3.09:1 on white: the field's edge is visible */
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.cd-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cd-error {
+  padding: 10px 12px;
+  border: 1px solid #d92d20;
+  border-radius: var(--radius-sm);
+  background: #fef3f2;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.cd-error[hidden],
+.cd-results[hidden] {
+  display: none;
+}
+
+.cd-results {
+  margin-top: 18px;
+}
+
+.cd-heading {
+  margin: 26px 0 10px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.cd-results > .cd-heading:first-child {
+  margin-top: 0;
+}
+
+/* Summary: five small tiles */
+.cd-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.cd-stat {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.cd-stat dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.cd-stat dd {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cd-review {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px 12px 32px;
+  border: 1px solid var(--border);
+  border-left: 4px solid #d92d20;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.cd-review .cd-review-empty {
+  list-style: none;
+  margin-left: -18px;
+  color: var(--muted);
+}
+
+/* Table: scrolls sideways on narrow screens */
+.cd-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.cd-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.cd-table th,
+.cd-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cd-table thead th {
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cd-table tbody th {
+  font-weight: 600;
+}
+
+.cd-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Flagged rows: tinted, with a mark before the order_id (not colour alone) */
+.cd-table tr.is-flagged > * {
+  background: #fef3f2;
+}
+
+.cd-table tr.is-flagged > th::before {
+  content: "⚑ ";
+  color: #b42318;
+}
+
+.cd-section-title {
+  margin-bottom: 20px;
+}
+
+.cd-rules {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  color: var(--muted);
+  list-style: disc;
+}
+
+@media (max-width: 899px) {
+  .cd-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
