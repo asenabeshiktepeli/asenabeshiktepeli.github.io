@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{# /cleanup-demo/: in-browser data cleanup demo (sample project, synthetic data only).
+   Texts: content.yaml "cleanup_demo". Layout and stylesheet as /ai-ready/, plus
+   static/css/cleanup-demo.css ("cd-" classes) and static/js/cleanup-demo.js.
+   Nothing is uploaded or stored; no external links. Not linked from other pages yet. #}
+{% set cd = cleanup_demo %}
+
+{% block head_end %}
+  <link rel="stylesheet" href="{{ root }}static/css/ai-ready.css">
+  <link rel="stylesheet" href="{{ root }}static/css/cleanup-demo.css">
+{% endblock %}
+
+{% block body %}
+{% if ui.skip_to_content %}<a class="skip-link" href="#demo">{{ ui.skip_to_content }}</a>{% endif %}
+<header class="site-header is-scrolled">
+  <nav class="bar bar-simple container" aria-label="Main">
+    <a class="brand" href="{{ root }}" translate="no">
+      {{ m.brand_mark() }}
+      <span class="brand-name">{{ nav.brand }}</span>
+    </a>
+  </nav>
+</header>
+
+<main class="ai-page">
+
+  {# ---------- Intro ---------- #}
+  <section class="ai-intro" aria-labelledby="cd-title">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grid-lines"></span></div>
+    <div class="container ai-intro-inner">
+      {% if cd.label %}<span class="badge">{{ cd.label }}</span>{% endif %}
+      <h1 class="ai-title" id="cd-title">{{ cd.title }}</h1>
+      {% if cd.lead %}<p class="ai-lead">{{ cd.lead }}</p>{% endif %}
+    </div>
+  </section>
+
+  {# ---------- Demo: input, buttons, results ---------- #}
+  <section class="ai-section ai-soft" id="demo" aria-label="{{ cd.title }}">
+    <div class="container ai-wide">
+      <div class="cd-demo" data-cleanup
+           data-messages='{{ cd.messages | tojson }}'
+           data-summary='{{ cd.summary | tojson }}'
+           data-review-empty="{{ cd.review_empty }}">
+        <label class="cd-label" for="cd-input">{{ cd.input_label }}</label>
+        {% if cd.input_hint %}<p class="cd-hint" id="cd-hint">{{ cd.input_hint }}</p>{% endif %}
+        <textarea class="cd-input" id="cd-input" rows="14" spellcheck="false" autocomplete="off"
+                  {% if cd.input_hint %}aria-describedby="cd-hint"{% endif %}>{{ cd.sample }}</textarea>
+        <noscript><p class="ai-callout cd-noscript">{{ cd.noscript }}</p></noscript>
+        <div class="cd-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-cd-clean>{{ cd.clean }}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-cd-reset>{{ cd.reset }}</button>
+        </div>
+        <p class="cd-error" data-cd-error role="alert" hidden></p>
+
+        {# Filled by cleanup-demo.js; announced politely once per run #}
+        <div class="cd-results" data-cd-results hidden>
+          <h2 class="cd-heading" id="cd-summary-title">{{ cd.summary_title }}</h2>
+          <dl class="cd-summary" data-cd-summary aria-labelledby="cd-summary-title"></dl>
+          <p class="visually-hidden" data-cd-announce aria-live="polite"></p>
+
+          <h2 class="cd-heading" id="cd-review-title">{{ cd.review_title }}</h2>
+          <ul class="cd-review" data-cd-review aria-labelledby="cd-review-title"></ul>
+
+          <h2 class="cd-heading" id="cd-table-title">{{ cd.results_title }}</h2>
+          {# Scrolls sideways on narrow screens; focusable so keyboard users can scroll it #}
+          <div class="cd-table-wrap" tabindex="0" role="region" aria-labelledby="cd-table-title">
+            <table class="cd-table">
+              <caption class="visually-hidden">{{ cd.table_caption }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">order_id</th>
+                  <th scope="col">customer</th>
+                  <th scope="col">email</th>
+                  <th scope="col">date</th>
+                  <th scope="col">amount</th>
+                  <th scope="col">currency</th>
+                  <th scope="col">country</th>
+                </tr>
+              </thead>
+              <tbody data-cd-tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Rules (also the no-JS explanation) ---------- #}
+  {% if cd.rules %}
+  <section class="ai-section" aria-labelledby="cd-rules-title">
+    <div class="container ai-narrow">
+      <h2 class="section-title cd-section-title" id="cd-rules-title">{{ cd.rules_title }}</h2>
+      <ul class="cd-rules">
+        {% for rule in cd.rules %}<li>{{ rule }}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer class="not-found-footer ai-footer">
+  <div class="container ai-footer-inner">
+    <div>
+      {% if footer.copyright %}<p>{{ footer.copyright | no_translate }}</p>{% endif %}
+      {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
+    </div>
+    {% if cd.back_home %}<a href="{{ root }}"><span aria-hidden="true">←</span> {{ cd.back_home }}</a>{% endif %}
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ root }}static/js/cleanup-demo.js" defer></script>
+{% endblock %}

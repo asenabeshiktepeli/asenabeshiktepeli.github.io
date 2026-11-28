@@ -463,6 +463,11 @@
         </article>
         {% endfor %}
       </div>
+      {# Optional one-line link under a group's cards (same style as the services link) #}
+      {% set xl = g.extra_link if g else none %}
+      {% if xl and xl.text and xl.url %}
+      <p class="services-extra reveal"><a href="{{ xl.url }}"{% if xl.track %} data-goatcounter-click="{{ xl.track }}"{% if xl.track_title %} data-goatcounter-title="{{ xl.track_title }}"{% endif %}{% endif %}>{{ xl.text }} <span aria-hidden="true">→</span></a>{% if xl.note %} {{ xl.note }}{% endif %}</p>
+      {% endif %}
       </div>
       {% endfor %}
       </div>

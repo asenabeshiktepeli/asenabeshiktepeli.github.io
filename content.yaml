@@ -174,6 +174,12 @@ portfolio:
     - id: "data-reporting"
       title: "Data & reporting"
       intro: "Spreadsheets and a reporting pipeline built on simulated or fictional data."
+      extra_link:  # optional one-line text link under this group's cards (services-extra style); empty text hides it
+        text: "Data Cleanup Demo"
+        note: "(sample project)"  # shown after the link, like the "(sample project)" on the Black Friday link
+        url: "cleanup-demo/"
+        track: "group-link-cleanup-demo"
+        track_title: "Data Cleanup Demo (Data & reporting)"
     - id: "automation-ai"
       title: "Automation & AI"
       intro: "Small automations and AI-assisted checks for online shops."
@@ -859,6 +865,65 @@ support_quality_lab:
   cta_title: "Get in touch"
   email_label: "Email me"  # mailto:contact.email
   email_subject: "Support Quality Lab"
+  back_home: "Back to homepage"
+
+# Data Cleanup Demo: a separate page at /cleanup-demo/ (build.py PAGES). Sample project, synthetic data only.
+# Not linked from other pages yet. Runs in the browser (static/js/cleanup-demo.js): nothing is uploaded or stored.
+# sample: the synthetic messy CSV shown in the text box (made-up names, example.com/.org addresses).
+cleanup_demo:
+  meta_title: "Data Cleanup Demo – Asena Beshiktepeli"
+  meta_description: "Paste a messy order list and see the cleaned version: names, emails, dates, amounts and countries standardised, duplicates removed and problems flagged. Sample project with synthetic data; runs in your browser."
+  label: "Sample project - synthetic data only"
+  title: "Data Cleanup Demo"
+  lead: "Paste a messy order list and see the cleaned version. Everything runs in your browser; nothing is uploaded."
+  input_label: "Order list (CSV)"
+  input_hint: "First line: order_id, customer, email, date, amount, country. Values with a comma go in double quotes."
+  clean: "Clean data"
+  reset: "Reset sample"
+  noscript: "This demo needs JavaScript. The rules it applies are listed below."
+  rules_title: "What the cleaning does"
+  rules:
+    - "Spaces at the start and end of every value are removed."
+    - "Customer names are written in Title Case."
+    - "Email addresses are written in lowercase. An address that does not look valid is flagged, not guessed."
+    - "Dates are written as YYYY-MM-DD. Dates like 03.11.2026 or 3/11/2026 are read day first, so both mean 3 November 2026."
+    - "Amounts become a plain number, with the currency in its own column when the value shows one ($, €, £, USD, EUR, GBP)."
+    - "Country names are unified: UK, uk and United Kingdom all become United Kingdom."
+    - "A row that repeats an earlier row exactly is removed. A row with the same order_id but different details is kept and flagged."
+  results_title: "Cleaned data"
+  summary_title: "Summary"
+  summary:
+    rows_in: "Rows in"
+    rows_out: "Rows out"
+    duplicates: "Duplicates removed"
+    fixed: "Values fixed"
+    flagged: "Rows flagged"
+  review_title: "Needs human review"
+  review_empty: "Nothing to review."
+  table_caption: "Cleaned order list"
+  messages:  # reasons shown in "Needs human review"
+    missing_columns: "These columns are missing from the first line: {columns}."
+    empty: "Paste at least a header line and one order."
+    invalid_email: "Email does not look valid: {value}"
+    bad_date: "Date could not be read: {value}"
+    bad_amount: "Amount could not be read: {value}"
+    missing_id: "Missing order_id"
+    id_conflict: "Same order_id as an earlier row, but different details"
+    wrong_columns: "Expected {expected} values, found {found}"
+  sample: |
+    order_id,customer,email,date,amount,country
+    A-1001,  jane doe ,JANE.DOE@EXAMPLE.COM,2026-11-03,"$1,250.50",UK
+    A-1002,MARK STONE,mark.stone@example.com,03.11.2026,"49,90 EUR",United Kingdom
+    A-1003,lena park,lena.park@example,3/11/2026,  75 ,uk
+    A-1004,Omar Haddad,  omar.h@example.org ,2026-11-04,120.00,Germany
+    A-1005,  SARA LINDQVIST,sara.l@example.com,05.11.2026,$89.99,sweden
+    A-1006,tom o'neil,TOM.ONEIL@EXAMPLE.ORG,6/11/2026,"1.200,00 EUR",Ireland
+    A-1002,MARK STONE,mark.stone@example.com,03.11.2026,"49,90 EUR",United Kingdom
+    A-1007,priya shah,Priya.Shah@Example.com,2026-11-07,£35.00, UK
+    A-1008,  LUCA ROSSI  ,luca.rossi@example.com,08.11.2026,"18,00 EUR",Italy
+    A-1009,anna-maria berg,anna.berg@example.org,9/11/2026,  210 ,united kingdom
+    A-1010,DAVID KIM,david.kim@example.com,2026-11-10,"$1,099.00",USA
+    A-1011,nina costa,NINA.COSTA@EXAMPLE.COM,11.11.2026,64.5 EUR,Portugal
   back_home: "Back to homepage"
 
 footer:

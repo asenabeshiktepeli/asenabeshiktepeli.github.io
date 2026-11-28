@@ -33,6 +33,7 @@ PAGES = [
     {"template": "ai-ready.html", "path": "ai-ready/", "content": "ai_ready"},  # AI shopping assistant self-check
     {"template": "black-friday-support.html", "path": "black-friday-support/", "content": "black_friday_support"},  # peak-season support checklist (not linked from the site)
     {"template": "support-quality-lab.html", "path": "support-quality-lab/", "content": "support_quality_lab"},  # support metrics case page (simulated data)
+    {"template": "cleanup-demo.html", "path": "cleanup-demo/", "content": "cleanup_demo"},  # in-browser data cleanup demo (synthetic data, not linked yet)
 ]
 
 # Proper names inside sentences that browser translation should leave alone.
