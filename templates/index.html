@@ -162,7 +162,13 @@
             {% if hero.photo %}
             {# WebP first (hero.photo_webp, optional), JPEG fallback (hero.photo) #}
             <picture>
-              {% if hero.photo_webp %}<source srcset="{{ hero.photo_webp }}" type="image/webp">{% endif %}
+              {# Smaller WebP copies (<name>-240/-360.webp) are listed only when the files exist.
+                 The photo is shown at 112 css px up to 800 px wide windows, at most 360 px above. #}
+              {% if hero.photo_webp %}
+              {% set photo_base = hero.photo_webp[:-5] %}
+              <source type="image/webp" sizes="(max-width: 800px) 112px, 360px"
+                      srcset="{% for w in [240, 360] %}{% if (photo_base ~ '-' ~ w ~ '.webp') is static_file %}{{ photo_base }}-{{ w }}.webp {{ w }}w, {% endif %}{% endfor %}{{ hero.photo_webp }} {{ (hero.photo_webp | image_size)[0] }}w">
+              {% endif %}
               <img class="avatar" src="{{ hero.photo }}" alt="{{ hero.photo_alt or hero.name }}" width="720" height="720" fetchpriority="high">
             </picture>
             {% else %}
@@ -177,7 +183,7 @@
     {% set stats = job.stats or [] %}
     {% if stats %}
     <div class="container">
-      <div class="glance reveal">
+      <div class="glance">
         {# Where and when the stats come from (experience.glance_context) follows the small title #}
         {% if ui.at_a_glance %}<p class="glance-title">{{ ui.at_a_glance }}{% if experience.glance_context %} · <span translate="no">{{ experience.glance_context }}</span>{% endif %}</p>{% endif %}
         <dl class="glance-grid">
@@ -220,7 +226,7 @@
     <div class="container">
       <figure class="intro-video-inner reveal">
         {% if intro_video.title %}<h2 class="intro-video-title">{{ intro_video.title }}</h2>{% endif %}
-        <video controls preload="none" playsinline{% if intro_video.poster %} poster="{{ intro_video.poster }}"{% endif %} width="1080" height="1080">
+        <video controls preload="none" playsinline{% if intro_video.poster %} poster="{{ intro_video.poster }}"{% endif %}{% if intro_video.poster_fallback %} data-poster-fallback="{{ intro_video.poster_fallback }}"{% endif %} width="1080" height="1080">
           <source src="{{ intro_video.video }}" type="video/mp4">
         </video>
         {% if intro_video.text %}<figcaption>{{ intro_video.text }}</figcaption>{% endif %}

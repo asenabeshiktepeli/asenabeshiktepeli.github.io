@@ -63,7 +63,8 @@ intro_video:
   title: "Meet Asena in 40 seconds"
   text: "A 40-second tour of this site: who I am, what I do and how to start small."
   video: "static/media/asena-promo-site.mp4"  # 1080 × 1080, 40 s
-  poster: "static/media/poster.jpg"
+  poster: "static/media/poster-720.webp"  # 720 px WebP (shown at 358–520 css px)
+  poster_fallback: "static/media/poster.jpg"  # original 1080 px JPEG, used only if the WebP poster cannot load
 
 services:
   title: "Services"
@@ -198,7 +199,7 @@ portfolio:
       # (the link above then becomes a small text link). None at the moment.
       # optional: a video shown instead of an image (click to play, no autoplay)
       video: "static/video/customer-request-automation.mp4"
-      poster: "static/img/portfolio/customer-request-automation-poster.webp"
+      poster: "static/img/portfolio/customer-request-automation-poster-640.webp"  # 640 px WebP (shown at ~300 css px); full-size WebP kept
       poster_fallback: "static/img/portfolio/customer-request-automation-poster.jpg"  # used only if the WebP poster cannot load
     - title: "Support Quality Lab"
       id: "support-quality-lab"
