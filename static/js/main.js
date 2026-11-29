@@ -434,4 +434,15 @@
       returnFocus.focus({ preventScroll: true });
     });
   });
+
+  // ---------- Sticky "Get in touch" (homepage, phones) ----------
+  // Hidden while the contact section is on screen (the hidden attribute also takes it out of the
+  // tab order). Without IntersectionObserver it simply stays visible; the link works without JS.
+  var sticky = document.querySelector("[data-sticky-contact]");
+  var contactSection = document.getElementById("contact");
+  if (sticky && contactSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      sticky.hidden = entries[0].isIntersecting;
+    }).observe(contactSection);
+  }
 })();

@@ -28,7 +28,7 @@ nav:
 hero:
   name: "Asena Beshiktepeli"
   title: "E-commerce Virtual Assistant & Customer Support"
-  value_proposition: "I help e-commerce businesses answer customers faster, track orders clearly and keep their data clean."
+  value_proposition: "I turn messy order exports into a clean sheet and a one-page summary, and flag what needs your decision."
   availability: "Open to full-time roles · Taking freelance projects"
   local_time:
     label: "Kyrenia, Cyprus · EET (UTC+2)"
@@ -362,6 +362,7 @@ ai_workflow:
 ai_spot:
   title: "Spot the mistake"
   intro: "Here is a made-up AI draft. Click the sentences you would not send."
+  teaser_button: "Try the exercise"  # teaser under the hero (title + intro + this button, links to #spot-title); empty hides the teaser
   note: "Made-up example, not a real customer."
   message_label: "Customer message"
   message: "Hi, my order #SS-48213 has not arrived and the tracking has not moved for 6 days. Can you tell me where it is? If it is lost, I want my money back."
@@ -957,6 +958,7 @@ footer:
 
 # Interface labels only (buttons, menus, small headings) – no information claims.
 ui:
+  sticky_contact: "Get in touch"  # homepage, phones only: sticky button at the bottom that jumps to #contact; empty hides it
   email_options: "Email options"
   open_gmail: "Open in Gmail"
   open_outlook: "Open in Outlook"
