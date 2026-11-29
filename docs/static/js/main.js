@@ -16,20 +16,23 @@
   var progress = $("[data-progress]");
   var ticking = false;
 
+  // All layout reads first, then the writes, so the class change does not force a style/layout
+  // pass before scrollHeight is read (the "forced reflow" Lighthouse flagged).
   function onScroll() {
     ticking = false;
     var y = window.scrollY;
+    var max = progress ? document.documentElement.scrollHeight - window.innerHeight : 0;
     if (header) header.classList.toggle("is-scrolled", y > 8);
-    if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.setProperty("--progress", max > 0 ? Math.min(y / max, 1).toFixed(4) : 0);
-    }
+    if (progress) progress.style.setProperty("--progress", max > 0 ? Math.min(y / max, 1).toFixed(4) : 0);
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   window.addEventListener("resize", onScroll);
-  onScroll();
+  // First update once the page is idle (layout is clean then), not during start-up; it only matters
+  // when the page opens already scrolled.
+  if ("requestIdleCallback" in window) requestIdleCallback(onScroll, { timeout: 1000 });
+  else setTimeout(onScroll, 200);
 
   // ---------- Active section in the top bar ----------
   var navLinks = $$("[data-nav-link]");

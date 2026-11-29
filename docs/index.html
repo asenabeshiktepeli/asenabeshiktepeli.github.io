@@ -149,7 +149,9 @@
         <div class="photo-card">
           <div class="photo-frame">
             <picture>
-<source srcset="static/img/profile.webp" type="image/webp">              <img class="avatar" src="static/img/profile-720.jpg" alt="Portrait of Asena Beshiktepeli" width="720" height="720" fetchpriority="high">
+              <source type="image/webp" sizes="(max-width: 800px) 112px, 360px"
+                      srcset="static/img/profile-240.webp 240w, static/img/profile-360.webp 360w, static/img/profile.webp 720w">
+              <img class="avatar" src="static/img/profile-720.jpg" alt="Portrait of Asena Beshiktepeli" width="720" height="720" fetchpriority="high">
             </picture>
           </div>
         </div>
@@ -157,7 +159,7 @@
     </div>
 
     <div class="container">
-      <div class="glance reveal">
+      <div class="glance">
 <p class="glance-title">At a glance · <span translate="no">Cagra Co LTD, 2018–2026</span></p>        <dl class="glance-grid">
           <div class="glance-item">
             <dt class="glance-label">Approximate growth in my international client base</dt>
@@ -187,7 +189,7 @@
   <div class="intro-video">
     <div class="container">
       <figure class="intro-video-inner reveal">
-<h2 class="intro-video-title">Meet Asena in 40 seconds</h2>        <video controls preload="none" playsinline poster="static/media/poster.jpg" width="1080" height="1080">
+<h2 class="intro-video-title">Meet Asena in 40 seconds</h2>        <video controls preload="none" playsinline poster="static/media/poster-720.webp" data-poster-fallback="static/media/poster.jpg" width="1080" height="1080">
           <source src="static/media/asena-promo-site.mp4" type="video/mp4">
         </video>
 <figcaption>A 40-second tour of this site: who I am, what I do and how to start small.</figcaption>      </figure>
@@ -562,7 +564,7 @@
         <article class="card project project-tile spotlight reveal" id="work-request-automation" style="--d: 0">
           <div class="project-media" aria-hidden="false">
             <div class="video-frame">
-              <video class="project-video" src="static/video/customer-request-automation.mp4" controls preload="none" playsinline poster="static/img/portfolio/customer-request-automation-poster.webp" data-poster-fallback="static/img/portfolio/customer-request-automation-poster.jpg"                     width="1280" height="720" aria-label="Video: Customer Request Automation (n8n) (sample project)"></video>
+              <video class="project-video" src="static/video/customer-request-automation.mp4" controls preload="none" playsinline poster="static/img/portfolio/customer-request-automation-poster-640.webp" data-poster-fallback="static/img/portfolio/customer-request-automation-poster.jpg"                     width="1280" height="720" aria-label="Video: Customer Request Automation (n8n) (sample project)"></video>
             </div>
           </div>
           <div class="project-body">
