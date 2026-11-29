@@ -18,6 +18,15 @@
   padding: clamp(40px, 7vw, 88px) 0 clamp(44px, 6vw, 72px);
 }
 
+/* /ai-ready/ and /black-friday-support/ intros: the grey text sits over the violet hero patch of
+   style.css (body::before) and dropped to 4.09:1. A 10% darker grey (same hue) keeps it at 4.7:1
+   or more there (8.2:1 on white). The other pages that load this file (/support-quality-lab/,
+   /cleanup-demo/) fade the patches instead and keep the normal grey. */
+.ai-intro[aria-labelledby="ai-title"],
+.ai-intro[aria-labelledby="bf-title"] {
+  --muted: #474f5e;
+}
+
 .ai-intro-inner {
   display: grid;
   justify-items: start;
