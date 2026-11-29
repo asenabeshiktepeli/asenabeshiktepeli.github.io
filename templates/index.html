@@ -193,6 +193,25 @@
     {% endif %}
   </section>
 
+  {# ================= "Spot the mistake" teaser (right under the hero) =================
+     Same title and intro line as the exercise, plus a button to the exercise itself (#spot-title,
+     in "How I use AI"). Nothing is repeated here; it works without JS. Not a numbered section,
+     so the backgrounds of the sections below stay the same. #}
+  {% if ai_spot and ai_spot.title and ai_spot.teaser_button %}
+  <div class="spot-teaser-wrap">
+    <div class="container">
+      <div class="spot-teaser">
+        <div class="spot-teaser-text">
+          <p class="spot-teaser-title">{{ ai_spot.title }}</p>
+          {% if ai_spot.intro %}<p class="spot-teaser-intro">{{ ai_spot.intro }}</p>{% endif %}
+        </div>
+        <a class="btn btn-primary btn-sm spot-teaser-btn" href="#spot-title"
+           data-goatcounter-click="teaser-spot-mistake" data-goatcounter-title="Spot the mistake (teaser)">{{ ai_spot.teaser_button }} <span class="btn-arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   {# ================= Intro video (between hero and Services) =================
      Not a numbered section, so the soft/plain backgrounds of the sections below stay the same.
      preload="none": nothing is downloaded until the visitor presses play. #}
@@ -875,6 +894,14 @@
     </div>
   </div>
 </footer>
+
+{# Phones only (CSS): sticky "Get in touch" at the bottom, a plain link to #contact (works without JS).
+   main.js hides it while the contact section is on screen. The footer gets extra bottom padding so
+   the button never covers it. #}
+{% if ui.sticky_contact %}
+<a class="btn btn-primary sticky-contact" href="#contact" data-sticky-contact
+   data-goatcounter-click="sticky-contact" data-goatcounter-title="Get in touch (sticky, mobile)">{{ ui.sticky_contact }}</a>
+{% endif %}
 
 {{ m.toast() }}
 {% endblock %}

@@ -1731,24 +1731,45 @@ html:not(.js) .js-only {
   padding-bottom: clamp(48px, 5.6vw, 72px);
 }
 
-/* Featured card on its own row, then the other projects in a grid:
-   3 columns from 1100px, 2 on tablets, 1 on phones */
+/* Project grid: the columns and the cards' compact layout follow the width of the Work group they
+   sit in (container queries), not the window: 3 columns from 1020px, 2 in between, 1 up to 588px.
+   With today's page these match the old window breakpoints (1100px and 639px wide windows). */
+.project-group {
+  container: work / inline-size;
+}
+
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-@media (min-width: 1100px) {
+@container work (min-width: 1020px) {
   .projects {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 639px) {
+@container work (max-width: 588px) {
   .projects {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+}
+
+/* Browsers without container queries keep the old window breakpoints for the columns */
+@supports not (container-type: inline-size) {
+  @media (min-width: 1100px) {
+    .projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .projects {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
   }
 }
 
@@ -2047,10 +2068,11 @@ html:not(.js) .js-only {
   margin-top: auto;
 }
 
-/* Phones: compact row. A small square preview on the left of the badge and title (now only
-   for a grid card with a video; image previews are hidden, see the end of this block);
-   the short text, "Details" and the buttons run full width below. */
-@media (max-width: 639px) {
+/* Narrow Work group (phones; container query on .project-group): compact cards. A small square
+   preview on the left of the badge and title (now only for a grid card with a video; image previews
+   are hidden, see the end of this block); the short text, "Details" and the buttons run full width
+   below. Browsers without container queries show the normal card layout instead. */
+@container work (max-width: 588px) {
   .project-tile {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
@@ -3349,6 +3371,41 @@ html:has(.lightbox[open]) {
   color: var(--navy-text);
 }
 
+/* Sticky "Get in touch" (homepage): phones only, a full-width primary button at the bottom.
+   White text on --accent 10.4:1. Under the header (60) and the mobile menu (55). */
+.sticky-contact {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sticky-contact {
+    position: fixed;
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    z-index: 50;
+    display: flex;
+    border-color: rgba(255, 255, 255, 0.35);   /* edge stays visible over the navy sections */
+    box-shadow: 0 8px 24px rgba(11, 18, 32, 0.28);
+  }
+
+  .sticky-contact[hidden] {
+    display: none;
+  }
+
+  /* Blue ring with a white halo: visible on light and on navy backgrounds */
+  .sticky-contact:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #fff, 0 8px 24px rgba(11, 18, 32, 0.28);
+  }
+
+  /* Room under the footer so the button never covers it (button 44px + 12px gap + margin) */
+  .site-footer {
+    padding-bottom: calc(20px + 68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -3449,6 +3506,47 @@ html:has(.lightbox[open]) {
 .js .job.reveal.is-visible:hover,
 .js .tools-card.reveal.is-visible:hover {
   transform: none;
+}
+
+/* Scroll-driven version (progressive enhancement): where the browser supports view timelines and
+   no reduced motion is asked for, cards and section headings fade/slide in as they scroll into view,
+   driven by CSS only. Content never waits for the JS reveal there, and never starts fully hidden
+   (opacity from 0.35). It uses "translate", not "transform", so the cards' hover lift still works.
+   Other browsers, and reduced motion, keep the behaviour above exactly as before. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal,
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      transition-property: box-shadow, border-color;
+      transition-delay: 0s;
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .js .card.reveal.is-visible:hover {
+      transform: translateY(-3px);
+    }
+
+    .js .job.reveal.is-visible:hover,
+    .js .tools-card.reveal.is-visible:hover {
+      transform: none;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0.35;
+    translate: 0 16px;
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
+  }
 }
 
 /* ---------- 404 page ---------- */
@@ -3645,6 +3743,54 @@ html:has(.lightbox[open]) {
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 500;
+}
+
+/* "Spot the mistake" teaser under the hero: one card row (text left, button right), stacked on
+   phones. Title --text 18.7:1, intro --muted 7.2:1 on the white card. */
+.spot-teaser-wrap {
+  padding-top: clamp(24px, 4vw, 40px);
+}
+
+.spot-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.spot-teaser-text {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.spot-teaser-title {
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.spot-teaser-intro {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.spot-teaser-btn {
+  flex: none;
+}
+
+@media (max-width: 599px) {
+  .spot-teaser-btn {
+    width: 100%;
+  }
 }
 
 /* "Spot the mistake" (spot-): customer message and AI draft side by side, stacked under 900px.
@@ -3967,6 +4113,22 @@ html::before {
     animation: none;
     transform: none;
     will-change: auto;
+  }
+}
+
+/* ---------- Page transitions (cross-document View Transitions) ----------
+   Progressive enhancement: browsers that support it fade between pages of this site
+   (every page loads this stylesheet, so every page opts in). Others ignore the rule and
+   navigate exactly as before. The whole rule only applies when no reduced motion is asked for. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: ease;
   }
 }
 
