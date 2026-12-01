@@ -460,6 +460,12 @@
               </a>
               {% endif %}
               {% endif %}
+              {# Optional second external link (item.link2 + item.link2_label, optional item.track2), same button style. #}
+              {% if item.link2 and item.link2_label %}
+              <a class="btn btn-ghost btn-sm" href="{{ item.link2 }}" target="_blank" rel="noopener" aria-label="{{ item.link2_label }}: {{ item.title }} (opens in a new tab)"{% if item.track2 %} data-goatcounter-click="{{ item.track2 }}" data-goatcounter-title="{{ item.link2_label }} ({{ item.title }})"{% endif %}>
+                {{ item.link2_label }} <span aria-hidden="true">↗</span>
+              </a>
+              {% endif %}
               {% if shots and ui.view_screenshot %}
               <a class="btn btn-ghost btn-sm" href="{{ first_shot }}" target="_blank" rel="noopener" data-lightbox-open="lightbox-{{ item.id }}" aria-label="{{ ui.view_screenshot }}: {{ item.title }}">
                 {{ ui.view_screenshot }} <span aria-hidden="true">⤢</span>
