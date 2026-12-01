@@ -101,6 +101,21 @@
     </div>
   </section>
   {% endif %}
+
+  {# ---------- Contact card (same card as the end of /ten-checks/) ---------- #}
+  {% if cd.cta_text and cd.email_label and contact.email %}
+  <section class="ai-section ai-soft">
+    <div class="container ai-narrow">
+      <div class="ai-cta card">
+        <p>{{ cd.cta_text }}</p>
+        <div class="ai-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:{{ contact.email }}?subject={{ cd.email_subject | urlencode }}"
+             data-goatcounter-click="email-cleanup-demo" data-goatcounter-title="Email (Cleanup demo)">{{ cd.email_label }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
 </main>
 
 <footer class="not-found-footer ai-footer">
