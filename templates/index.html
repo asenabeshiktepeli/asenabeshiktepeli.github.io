@@ -352,6 +352,37 @@
   </section>
   {% endif %}
 
+  {# ================= How I work =================
+     Right after Services, before the work samples. Navy band (#how-i-work in style.css), so it does not
+     take a number for the soft/plain backgrounds: the sections around it keep their colours. #}
+  {% set hiw_steps = (how_i_work.steps or []) | selectattr("title") | list %}
+  {% if hiw_steps %}
+  <section class="section{% if sec.n is odd %} section-soft{% endif %}" id="how-i-work">
+    <div class="container">
+      {# Compact timeline: the steps on one line with a flowing connector (vertical on phones),
+         then the booking button under them (white on desktop, outline on phones). #}
+      {{ section_head(how_i_work.title) }}
+      <ol class="steps" style="--n: {{ hiw_steps | length }}">
+        {% for step in hiw_steps %}
+        <li class="step reveal" style="--d: {{ loop.index0 }}">
+          <span class="step-index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+          <h3 class="step-title">{{ step.title }}</h3>
+          {% if step.text %}<p class="step-text">{{ step.text }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% if how_i_work.cta and contact.booking_url %}
+      <div class="steps-cta reveal">
+        <a class="btn btn-primary btn-lg" href="{{ contact.booking_url }}" target="_blank" rel="noopener" data-goatcounter-click="book-call-how-i-work" data-goatcounter-title="Book a call (how I work)">
+          {{ how_i_work.cta }}
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
   {# ================= Portfolio ================= #}
   {% if portfolio["items"] %}
   {% set sec.n = sec.n + 1 %}
@@ -512,7 +543,8 @@
   {% endif %}
 
   {# ================= How I use AI (sample workflow) =================
-     Not a numbered section, so the soft/plain backgrounds of the sections below stay the same.
+     Always soft. It takes the number "How I work" had before that section moved above the work samples,
+     so the soft/plain backgrounds of the sections below stay the same.
      Each step is a native <details> card (no JS); the summary carries the step's GoatCounter event.
      The arrows between the cards are CSS only. #}
   {% set flow_steps = (ai_workflow.steps or []) | selectattr("title") | list %}
@@ -524,6 +556,7 @@
     "send": '<path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5z"/>',
   } %}
   {% if flow_steps %}
+  {% set sec.n = sec.n + 1 %}
   <section class="section section-soft" id="ai-workflow">
     <div class="container">
       {% if ai_workflow.label %}<span class="badge reveal">{{ ai_workflow.label }}</span>{% endif %}
@@ -620,36 +653,6 @@
           </ul>
           {% if spot.send %}<p><strong>{{ spot.send_title }}:</strong> {{ spot.send }}</p>{% endif %}
         </details>
-      </div>
-      {% endif %}
-    </div>
-  </section>
-  {% endif %}
-
-  {# ================= How I work ================= #}
-  {% set hiw_steps = (how_i_work.steps or []) | selectattr("title") | list %}
-  {% if hiw_steps %}
-  {% set sec.n = sec.n + 1 %}
-  <section class="section{% if sec.n is odd %} section-soft{% endif %}" id="how-i-work">
-    <div class="container">
-      {# Compact timeline: the steps on one line with a flowing connector (vertical on phones),
-         then the booking button under them (white on desktop, outline on phones). #}
-      {{ section_head(how_i_work.title) }}
-      <ol class="steps" style="--n: {{ hiw_steps | length }}">
-        {% for step in hiw_steps %}
-        <li class="step reveal" style="--d: {{ loop.index0 }}">
-          <span class="step-index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
-          <h3 class="step-title">{{ step.title }}</h3>
-          {% if step.text %}<p class="step-text">{{ step.text }}</p>{% endif %}
-        </li>
-        {% endfor %}
-      </ol>
-      {% if how_i_work.cta and contact.booking_url %}
-      <div class="steps-cta reveal">
-        <a class="btn btn-primary btn-lg" href="{{ contact.booking_url }}" target="_blank" rel="noopener" data-goatcounter-click="book-call-how-i-work" data-goatcounter-title="Book a call (how I work)">
-          {{ how_i_work.cta }}
-          <span class="btn-arrow" aria-hidden="true">↗</span>
-        </a>
       </div>
       {% endif %}
     </div>
