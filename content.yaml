@@ -991,6 +991,10 @@ card:
   title: "E-commerce Support VA | Data Cleanup & Reports"
   line: "I help e-commerce businesses answer customers faster, track orders clearly and keep their data clean."  # same as hero.value_proposition
   work_label: "View my work"
+  demo_label: "Try the cleanup demo"  # links to the /cleanup-demo/ page (same tab); empty hides it
+  demo_url: "cleanup-demo/"
+  rows_label: "Send me up to 100 rows"  # plain mailto: to contact.email with rows_subject; empty hides it
+  rows_subject: "Order export check"
   linkedin_label: "LinkedIn"
   github_label: "GitHub"    # links to contact.github (new tab)
   upwork_label: "Upwork"    # links to contact.upwork (new tab)
