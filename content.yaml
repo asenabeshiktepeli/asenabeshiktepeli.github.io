@@ -265,6 +265,20 @@ portfolio:
       image: "static/img/portfolio/data-cleanup.webp"
       track: "sample-data-cleanup"
       track_title: "View sample (Data Cleanup Before/After)"
+    - title: "Order list cleanup"
+      id: "work-order-cleanup"
+      group: "data-reporting"  # one of portfolio.groups[].id
+      label: "Sample project (fictional data)"
+      text: "A messy e-commerce order list cleaned with Python (pandas) and OpenRefine: 65 rows in, 61 out, 339 changes logged, and 27 unclear items flagged for human review instead of guessed."
+      tools: ["Python", "pandas", "OpenRefine"]
+      link: "https://github.com/asenabeshiktepeli/order-cleanup-sample"
+      link_label: "View on GitHub"
+      track: "sample-order-cleanup-github"
+      track_title: "View on GitHub (Order list cleanup)"
+      link2: "https://youtu.be/8FqRMFTVAq8"  # optional second external link, shown as a second button
+      link2_label: "Demo video (45 s)"
+      track2: "sample-order-cleanup-video"
+      # no image yet: the media area stays empty on desktop and is hidden on phones
     - title: "HubSpot Support Workflow"
       id: "work-hubspot-support"
       group: "support-ops"  # one of portfolio.groups[].id
