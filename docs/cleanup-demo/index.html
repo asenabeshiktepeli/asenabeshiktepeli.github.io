@@ -115,6 +115,7 @@ A-1011,nina costa,NINA.COSTA@EXAMPLE.COM,11.11.2026,64.5 EUR,Portugal
       <h2 class="section-title cd-section-title" id="cd-rules-title">What the cleaning does</h2>
       <ul class="cd-rules">
 <li>Spaces at the start and end of every value are removed.</li><li>Customer names are written in Title Case.</li><li>Email addresses are written in lowercase. An address that does not look valid is flagged, not guessed.</li><li>Dates are written as YYYY-MM-DD. Dates like 03.11.2026 or 3/11/2026 are read day first, so both mean 3 November 2026.</li><li>Amounts become a plain number, with the currency in its own column when the value shows one ($, €, £, USD, EUR, GBP).</li><li>Country names are unified: UK, uk and United Kingdom all become United Kingdom.</li><li>A row that repeats an earlier row exactly is removed. A row with the same order_id but different details is kept and flagged.</li>      </ul>
+      <p class="services-extra"><a href="../ten-checks/">10 checks before you trust an order export <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 </main>

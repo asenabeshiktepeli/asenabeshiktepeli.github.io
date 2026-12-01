@@ -976,6 +976,9 @@ cleanup_demo:
     A-1010,DAVID KIM,david.kim@example.com,2026-11-10,"$1,099.00",USA
     A-1011,nina costa,NINA.COSTA@EXAMPLE.COM,11.11.2026,64.5 EUR,Portugal
   back_home: "Back to homepage"
+  ten_checks_link:  # one-line link under "What the cleaning does"; url is relative to the site root; empty text hides it
+    text: "10 checks before you trust an order export"
+    url: "ten-checks/"
 
 # Digital business card: a separate page at /card/ (build.py PAGES). Not linked from other pages yet.
 # Uses only contact details already on the site (contact.email, contact.linkedin, contact.github, contact.upwork, meta.url).
