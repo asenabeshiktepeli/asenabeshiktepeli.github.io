@@ -979,6 +979,10 @@ cleanup_demo:
   ten_checks_link:  # one-line link under "What the cleaning does"; url is relative to the site root; empty text hides it
     text: "10 checks before you trust an order export"
     url: "ten-checks/"
+  # Contact card at the end of the page (same card as /ten-checks/); empty cta_text or email_label hides it
+  cta_text: "Send me up to 100 rows (names and emails removed if you can). I send back a cleaned sheet, a change log and a list of items that need your decision."
+  email_label: "Email me"
+  email_subject: "Order export check"
 
 # Digital business card: a separate page at /card/ (build.py PAGES). Not linked from other pages yet.
 # Uses only contact details already on the site (contact.email, contact.linkedin, contact.github, contact.upwork, meta.url).
