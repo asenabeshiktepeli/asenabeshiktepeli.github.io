@@ -4012,13 +4012,13 @@ html::before {
 
 /* Small moves only, so the hero blobs never drift behind the text */
 @keyframes aurora-sway {
-  from { transform: translate3d(-12px, -8px, 0); }
-  to   { transform: translate3d(12px, 8px, 0); }
+  from { transform: translate3d(0, -8px, 0); }
+  to   { transform: translate3d(0, 8px, 0); }
 }
 
 @keyframes aurora-drift {
-  from { transform: translate3d(-3%, -2%, 0); }
-  to   { transform: translate3d(3%, 2%, 0); }
+  from { transform: translate3d(0, -2%, 0); }
+  to   { transform: translate3d(0, 2%, 0); }
 }
 
 /* Light grey sections let the faint aurora show through (cards and navy sections stay opaque) */
