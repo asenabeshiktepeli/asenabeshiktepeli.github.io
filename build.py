@@ -203,7 +203,7 @@ def service_jsonld(content):
     """schema.org ProfessionalService (homepage only), built only from content.yaml.
 
     name/url/description from meta, email and sameAs from contact, knowsLanguage from contact.languages,
-    serviceType from the service card titles, areaServed and city/country from service_schema.
+    knowsAbout from the service card titles, areaServed and city/country from service_schema.
     founder points to the Person node by @id. No phone, street, postcode, prices, ratings or reviews.
     Empty when meta.url or a name (meta.site_name, else hero.name) is missing.
     """
@@ -233,7 +233,7 @@ def service_jsonld(content):
         service["knowsLanguage"] = languages
     service_types = [item["title"] for item in (content.get("services") or {}).get("items") or [] if item.get("title")]
     if service_types:
-        service["serviceType"] = service_types
+        service["knowsAbout"] = service_types
     same_as = profile_links(contact)
     if same_as:
         service["sameAs"] = same_as
