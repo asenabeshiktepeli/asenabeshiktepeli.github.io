@@ -94,6 +94,10 @@
       <ul class="cd-rules">
         {% for rule in cd.rules %}<li>{{ rule }}</li>{% endfor %}
       </ul>
+      {# Optional one-line link under the rules (same style as the homepage's one-line links) #}
+      {% if cd.ten_checks_link and cd.ten_checks_link.text and cd.ten_checks_link.url %}
+      <p class="services-extra"><a href="{{ root }}{{ cd.ten_checks_link.url }}">{{ cd.ten_checks_link.text }} <span aria-hidden="true">→</span></a></p>
+      {% endif %}
     </div>
   </section>
   {% endif %}
