@@ -1008,6 +1008,9 @@ footer:
   card_link:  # homepage footer: plain link to the digital business card page, next to "Back to top"; empty text hides it
     text: "Digital card"
     url: "card/"
+  ten_checks_link:  # homepage footer: plain link to the /ten-checks/ page, after "Digital card"; empty text hides it
+    text: "10 checks before you trust an order export"
+    url: "ten-checks/"
 
 # Interface labels only (buttons, menus, small headings) – no information claims.
 ui:
