@@ -4100,3 +4100,19 @@ html::before {
     transform: none;
   }
 }
+
+/* ---------- Touch screens: tap targets at least 44 px ----------
+   Only for coarse pointers (phones, tablets); mouse layouts stay as they are.
+   The text links get an invisible hit area instead of more padding, so they look the same. */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .nav-toggle { width: 44px; height: 44px; }
+  /* Icon lines were placed for a 40 px box: move them 2 px so they stay centred in 44 px */
+  .nav-toggle span { left: 13px; }
+  .nav-toggle span:first-child { top: 17px; }
+  .nav-toggle span:last-child { top: 24px; }
+  .nav-toggle[aria-expanded="true"] span:first-child,
+  .nav-toggle[aria-expanded="true"] span:last-child { top: 20.5px; }
+  .service-sample::before,
+  .cert-verify::before { content: ""; position: absolute; inset: -9px -6px; }
+}
