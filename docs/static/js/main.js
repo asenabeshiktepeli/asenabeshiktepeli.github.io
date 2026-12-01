@@ -439,13 +439,21 @@
   });
 
   // ---------- Sticky "Get in touch" (homepage, phones) ----------
-  // Hidden while the contact section is on screen (the hidden attribute also takes it out of the
-  // tab order). Without IntersectionObserver it simply stays visible; the link works without JS.
+  // Hidden while the hero buttons or the contact section are on screen, so it never doubles the
+  // hero buttons (the hidden attribute also takes it out of the tab order). Without
+  // IntersectionObserver it simply stays visible; the link works without JS.
   var sticky = document.querySelector("[data-sticky-contact]");
   var contactSection = document.getElementById("contact");
+  var heroActions = document.querySelector(".hero-actions");
   if (sticky && contactSection && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      sticky.hidden = entries[0].isIntersecting;
-    }).observe(contactSection);
+    var onScreen = { hero: !!heroActions, contact: false };
+    var stickyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        onScreen[entry.target === contactSection ? "contact" : "hero"] = entry.isIntersecting;
+      });
+      sticky.hidden = onScreen.hero || onScreen.contact;
+    });
+    stickyObserver.observe(contactSection);
+    if (heroActions) stickyObserver.observe(heroActions);
   }
 })();
