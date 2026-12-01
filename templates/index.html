@@ -898,9 +898,11 @@
       {% if footer.copyright %}<p>{{ footer.copyright | no_translate }}</p>{% endif %}
       {% if footer.feedback and footer.feedback.text %}<p>{{ footer.feedback.text | e | link_phrases([{"text": footer.feedback.link_text, "href": footer.feedback.url, "track": "feedback-form-footer", "track_title": "Feedback form (footer)"}]) }}</p>{% endif %}
       {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
-      {% if ui.back_to_top %}
+      {% set card_link = footer.card_link if footer.card_link and footer.card_link.text and footer.card_link.url else none %}
+      {% if ui.back_to_top or card_link %}
       <ul class="footer-links">
-        <li><a href="#top">{{ ui.back_to_top }} <span aria-hidden="true">↑</span></a></li>
+        {% if card_link %}<li><a href="{{ card_link.url }}">{{ card_link.text }}</a></li>{% endif %}
+        {% if ui.back_to_top %}<li><a href="#top">{{ ui.back_to_top }} <span aria-hidden="true">↑</span></a></li>{% endif %}
       </ul>
       {% endif %}
     </div>

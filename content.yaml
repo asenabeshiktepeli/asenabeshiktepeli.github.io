@@ -976,6 +976,9 @@ footer:
     link_text: "Share quick feedback"
     url: "https://docs.google.com/forms/d/e/1FAIpQLSdacdB8X1TM5an62U-kB64D28lrl4B0Tm4R6rquM5yPhlEAVQ/viewform?usp=header"
   note: "This site counts visits with GoatCounter, without cookies or personal data."  # empty hides it
+  card_link:  # homepage footer: plain link to the digital business card page, next to "Back to top"; empty text hides it
+    text: "Digital card"
+    url: "card/"
 
 # Interface labels only (buttons, menus, small headings) – no information claims.
 ui:
