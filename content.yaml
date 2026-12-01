@@ -16,10 +16,10 @@ nav:
   items:
     - label: "Services"
       href: "#services"
-    - label: "Work"
-      href: "#portfolio"
     - label: "How I work"
       href: "#how-i-work"
+    - label: "Work"
+      href: "#portfolio"
     - label: "About"
       href: "#about"
     - label: "Contact"
