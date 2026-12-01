@@ -143,6 +143,17 @@ def image_size(path):
         return img.size
 
 
+def person_id(meta):
+    """JSON-LD @id of the Person node: the site URL + "#person"."""
+    return meta["url"].rstrip("/") + "/#person"
+
+
+def profile_links(contact):
+    """Public profile links from Contact for sameAs: "https://…/profile?ref=x#top" -> "https://…/profile"."""
+    return [re.split(r"[?#]", url, maxsplit=1)[0]
+            for url in (contact.get("github"), contact.get("linkedin"), contact.get("upwork")) if url]
+
+
 def person_jsonld(content):
     """schema.org Person for search engines (homepage only), built only from content.yaml.
 
@@ -155,6 +166,9 @@ def person_jsonld(content):
     contact = content.get("contact") or {}
 
     person = {"@context": "https://schema.org", "@type": "Person", "name": hero.get("name")}
+    if meta.get("url"):
+        # node id, so the ProfessionalService block can point to this Person as its founder
+        person["@id"] = person_id(meta)
     if hero.get("title"):
         person["jobTitle"] = hero["title"]
     if hero.get("value_proposition"):
@@ -162,9 +176,7 @@ def person_jsonld(content):
     if meta.get("url"):
         person["url"] = meta["url"].rstrip("/") + "/"
 
-    # "https://…/profile?ref=x#top" -> "https://…/profile"
-    same_as = [re.split(r"[?#]", url, maxsplit=1)[0]
-               for url in (contact.get("github"), contact.get("linkedin"), contact.get("upwork")) if url]
+    same_as = profile_links(contact)
     if same_as:
         person["sameAs"] = same_as
 
@@ -184,6 +196,49 @@ def website_jsonld(content):
         return ""
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": name, "url": meta["url"].rstrip("/") + "/"}
     data = json.dumps(site, ensure_ascii=False, indent=2)
+    return Markup(data.replace("</", "<\\/"))
+
+
+def service_jsonld(content):
+    """schema.org ProfessionalService (homepage only), built only from content.yaml.
+
+    name/url/description from meta, email and sameAs from contact, knowsLanguage from contact.languages,
+    serviceType from the service card titles, areaServed and city/country from service_schema.
+    founder points to the Person node by @id. No phone, street, postcode, prices, ratings or reviews.
+    Empty when meta.url or a name (meta.site_name, else hero.name) is missing.
+    """
+    meta = content.get("meta") or {}
+    contact = content.get("contact") or {}
+    extra = content.get("service_schema") or {}
+    name = meta.get("site_name") or (content.get("hero") or {}).get("name")
+    if not meta.get("url") or not name:
+        return ""
+
+    service = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": name,
+               "url": meta["url"].rstrip("/") + "/"}
+    if meta.get("description"):
+        # first sentence of the meta description
+        service["description"] = re.split(r"(?<=\.)\s+", meta["description"].strip(), maxsplit=1)[0]
+    if contact.get("email"):
+        service["email"] = contact["email"]
+    if extra.get("area_served"):
+        service["areaServed"] = extra["area_served"]
+    address = {key: extra[field] for key, field in (("addressLocality", "address_locality"),
+                                                     ("addressCountry", "address_country")) if extra.get(field)}
+    if address:
+        service["address"] = {"@type": "PostalAddress", **address}
+    # "Turkish – Native" -> "Turkish"
+    languages = [lang.split("–")[0].strip() for lang in contact.get("languages") or [] if lang]
+    if languages:
+        service["knowsLanguage"] = languages
+    service_types = [item["title"] for item in (content.get("services") or {}).get("items") or [] if item.get("title")]
+    if service_types:
+        service["serviceType"] = service_types
+    same_as = profile_links(contact)
+    if same_as:
+        service["sameAs"] = same_as
+    service["founder"] = {"@id": person_id(meta)}
+    data = json.dumps(service, ensure_ascii=False, indent=2)
     return Markup(data.replace("</", "<\\/"))
 
 
@@ -252,7 +307,8 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     home = env.get_template("index.html").render(
-        **content, page="home", person_jsonld=person_jsonld(content), website_jsonld=website_jsonld(content)
+        **content, page="home", person_jsonld=person_jsonld(content), website_jsonld=website_jsonld(content),
+        service_jsonld=service_jsonld(content),
     )
     (OUT / "index.html").write_text(home, encoding="utf-8")
     not_found = env.get_template("404.html").render(**content, page="404")

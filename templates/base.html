@@ -52,6 +52,9 @@
   {% if page == "home" and website_jsonld %}
   <script type="application/ld+json">{{ website_jsonld }}</script>
   {% endif %}
+  {% if page == "home" and service_jsonld %}
+  <script type="application/ld+json">{{ service_jsonld }}</script>
+  {% endif %}
 </head>
 <body>
   {% block body %}{% endblock %}
