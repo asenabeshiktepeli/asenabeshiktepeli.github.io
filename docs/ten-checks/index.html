@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 checks before you trust an order export</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Ten problems to check in a messy e-commerce order export before you trust the numbers, with examples from a sample project (fictional data).">
+  <link rel="canonical" href="https://asenabeshiktepeli.github.io/ten-checks/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Asena Beshiktepeli">
+  <meta property="og:title" content="10 checks before you trust an order export">
+  <meta property="og:description" content="Ten problems to check in a messy e-commerce order export before you trust the numbers, with examples from a sample project (fictional data).">
+  <meta property="og:url" content="https://asenabeshiktepeli.github.io/ten-checks/">
+  <meta property="og:image" content="https://asenabeshiktepeli.github.io/static/og/og-image-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Asena Beshiktepeli – E-commerce Virtual Assistant &amp; Customer Support">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10 checks before you trust an order export">
+  <meta name="twitter:description" content="Ten problems to check in a messy e-commerce order export before you trust the numbers, with examples from a sample project (fictional data).">
+  <meta name="twitter:image" content="https://asenabeshiktepeli.github.io/static/og/og-image-v2.png">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../static/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="../static/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/ai-ready.css">
+</head>
+<body>
+<a class="skip-link" href="#checks">Skip to content</a><header class="site-header is-scrolled">
+  <nav class="bar bar-simple container" aria-label="Main">
+    <a class="brand" href="../" translate="no">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 39.8 32" width="39.8" height="32" focusable="false"><g transform="translate(0.76 26) scale(0.03200)"><g fill="#1e3a8a"><path d="M171 -229 186 -257H474L481 -229ZM717 -12Q722 -12 722 -6Q722 0 717 0Q687 0 654.5 -2Q622 -4 592 -4Q558 -4 533 -2Q508 0 477 0Q473 0 473 -6Q473 -12 477 -12Q518 -12 524.5 -28.5Q531 -45 506 -94L303 -495L352 -581L153 -142Q126 -82 152 -47Q178 -12 234 -12Q239 -12 239 -6Q239 0 234 0Q204 0 179 -2Q154 -4 116 -4Q77 -4 53.5 -2Q30 0 -4 0Q-8 0 -8 -6Q-8 -12 -4 -12Q23 -12 42.5 -23.5Q62 -35 81.5 -65.5Q101 -96 126 -152L343 -629Q344 -632 352 -632.5Q360 -633 361 -629L611 -137Q635 -90 652.5 -62.5Q670 -35 685.5 -23.5Q701 -12 717 -12Z"/><path d="M966 -335 977 -353Q1046 -353 1096.5 -331Q1147 -309 1175 -270.5Q1203 -232 1203 -181Q1203 -129 1173 -87Q1143 -45 1090.5 -20.5Q1038 4 972 4Q945 4 903.5 1Q862 -2 828 -2Q792 -2 759.5 -1Q727 0 701 0Q698 0 698 -6Q698 -12 701 -12Q729 -12 744.5 -17Q760 -22 766.5 -37Q773 -52 773 -81V-544Q773 -573 767 -587.5Q761 -602 745.5 -607.5Q730 -613 702 -613Q700 -613 700 -619Q700 -625 702 -625Q728 -625 760 -623.5Q792 -622 828 -622Q857 -622 888 -625Q919 -628 951 -628Q1011 -628 1053.5 -613.5Q1096 -599 1119 -570.5Q1142 -542 1142 -499Q1142 -444 1098 -398.5Q1054 -353 966 -335ZM936 -606Q917 -606 905.5 -600Q894 -594 889.5 -580.5Q885 -567 885 -542V-346L848 -353Q881 -352 902 -351.5Q923 -351 925 -351Q979 -351 1006 -391.5Q1033 -432 1033 -490Q1033 -528 1021.5 -554Q1010 -580 988.5 -593Q967 -606 936 -606ZM955 -21Q1024 -21 1055 -56.5Q1086 -92 1086 -157Q1086 -231 1050.5 -277.5Q1015 -324 937 -324Q927 -324 903 -323.5Q879 -323 852 -318L885 -330V-81Q885 -61 889.5 -47.5Q894 -34 909 -27.5Q924 -21 955 -21Z"/></g></g><rect x="13.7" y="30" width="12.4" height="2" fill="#0e7490"/></svg></span>
+      <span class="brand-name">Asena Beshiktepeli</span>
+    </a>
+  </nav>
+</header>
+
+<main class="ai-page bf-page">
+
+  <section class="ai-intro" aria-labelledby="tc-title">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grid-lines"></span></div>
+    <div class="container ai-intro-inner">
+      <h1 class="ai-title" id="tc-title">10 checks before you trust an order export</h1>
+<p class="ai-lead">A messy export quietly breaks reports. These are the ten problems I check first (examples from my sample project, fictional data).</p>    </div>
+  </section>
+
+  <section class="ai-section ai-soft" id="checks" aria-labelledby="tc-title">
+    <div class="container ai-narrow">
+      <ol class="ai-fixes">
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">1</span><span>Exact duplicate rows</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">2</span><span>The same order ID with different data (flag it, do not merge)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">3</span><span>Dates in mixed formats, such as 12.10.2026 and 10/12/2026. Is it day first or month first?</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">4</span><span>Amounts with no currency (do not guess)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">5</span><span>Names with extra spaces and mixed case (&#34;liam  KELLER&#34;)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">6</span><span>Emails written as &#34;name at example.com&#34; or in capitals</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">7</span><span>Countries spelled several ways (&#34;germany&#34;, &#34;DE&#34;, &#34;Germany&#34;)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">8</span><span>Status values that differ only by case or spelling (&#34;canceled&#34; and &#34;cancelled&#34;)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">9</span><span>Quantities written as words (&#34;one&#34;)</span></div>
+        </li>
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">10</span><span>Empty rows, and no record of what was changed</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ai-section">
+    <div class="container ai-narrow">
+      <div class="ai-cta card">
+        <p>Send me up to 100 rows (names and emails removed if you can). I send back a cleaned sheet, a change log and a list of items that need your decision.</p>
+        <div class="ai-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:asenabeshiktepeli@gmail.com?subject=Order%20export%20check"
+             data-goatcounter-click="email-ten-checks" data-goatcounter-title="Email (Ten checks page)">Email me</a>
+          <a class="btn btn-ghost btn-sm" href="../cleanup-demo/"
+             data-goatcounter-click="ten-checks-cleanup-demo" data-goatcounter-title="Data Cleanup Demo (Ten checks page)">
+            Data Cleanup Demo <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/asenabeshiktepeli/order-cleanup-sample" target="_blank" rel="noopener"
+             data-goatcounter-click="ten-checks-sample-repo" data-goatcounter-title="Sample repo on GitHub (Ten checks page)">
+            Sample project on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="not-found-footer ai-footer">
+  <div class="container ai-footer-inner">
+    <div>
+<p>© 2026 <span translate="no">Asena Beshiktepeli</span></p><p>This site counts visits with GoatCounter, without cookies or personal data.</p>    </div>
+  </div>
+</footer>
+  <script src="../static/js/main.js" defer></script>
+  <script data-goatcounter="https://asenabeshiktepeli.goatcounter.com/count"
+          async src="//gc.zgo.at/count.v4.js"
+          crossorigin="anonymous"
+          integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+</body>
+</html>

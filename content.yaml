@@ -835,6 +835,35 @@ black_friday_support:
       text: "\"Hi [name], we are sorry the item was not right. To start a return, please [step]. Once we receive it, we will [refund or exchange] within [time].\""
   cta_text: "Need an extra pair of hands in the busy weeks? Send me a message at {email}, and we can start with a small trial task."
 
+# Ten checks before trusting an order export: a separate page at /ten-checks/ (build.py PAGES).
+# Same layout as /black-friday-support/. Examples come from the order-cleanup sample project (fictional data).
+# Check 5 uses a no-break space ( ) so the double space in "liam  KELLER" stays visible in HTML.
+ten_checks:
+  meta_title: "10 checks before you trust an order export"
+  meta_description: "Ten problems to check in a messy e-commerce order export before you trust the numbers, with examples from a sample project (fictional data)."
+  title: "10 checks before you trust an order export"
+  lead: "A messy export quietly breaks reports. These are the ten problems I check first (examples from my sample project, fictional data)."
+  checks:
+    - "Exact duplicate rows"
+    - "The same order ID with different data (flag it, do not merge)"
+    - "Dates in mixed formats, such as 12.10.2026 and 10/12/2026. Is it day first or month first?"
+    - "Amounts with no currency (do not guess)"
+    - "Names with extra spaces and mixed case (\"liam  KELLER\")"
+    - "Emails written as \"name at example.com\" or in capitals"
+    - "Countries spelled several ways (\"germany\", \"DE\", \"Germany\")"
+    - "Status values that differ only by case or spelling (\"canceled\" and \"cancelled\")"
+    - "Quantities written as words (\"one\")"
+    - "Empty rows, and no record of what was changed"
+  cta_text: "Send me up to 100 rows (names and emails removed if you can). I send back a cleaned sheet, a change log and a list of items that need your decision."
+  email_label: "Email me"  # same label as the other pages; opens a mail to contact.email
+  email_subject: "Order export check"
+  demo_link:  # a page on this site (same tab)
+    label: "Data Cleanup Demo"
+    url: "cleanup-demo/"
+  repo_link:  # public sample repository (new tab)
+    label: "Sample project on GitHub"
+    url: "https://github.com/asenabeshiktepeli/order-cleanup-sample"
+
 # Support Quality Lab: a separate page at /support-quality-lab/ (build.py PAGES). Sample project, simulated data.
 # The only external link is code_link (the public code repository on GitHub, opens in a new tab).
 # Chart width/height are read from the PNG files at build time (image_size filter in build.py).

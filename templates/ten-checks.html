@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{# /ten-checks/: ten checks before trusting an order export. Texts: content.yaml "ten_checks".
+   Same layout and stylesheet as /black-friday-support/; no page script. Not linked from the homepage or menu. #}
+{% set tc = ten_checks %}
+
+{% block head_end %}
+  <link rel="stylesheet" href="{{ root }}static/css/ai-ready.css">
+{% endblock %}
+
+{% block body %}
+{% if ui.skip_to_content %}<a class="skip-link" href="#checks">{{ ui.skip_to_content }}</a>{% endif %}
+<header class="site-header is-scrolled">
+  <nav class="bar bar-simple container" aria-label="Main">
+    <a class="brand" href="{{ root }}" translate="no">
+      {{ m.brand_mark() }}
+      <span class="brand-name">{{ nav.brand }}</span>
+    </a>
+  </nav>
+</header>
+
+<main class="ai-page bf-page">
+
+  {# ---------- Intro ---------- #}
+  <section class="ai-intro" aria-labelledby="tc-title">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grid-lines"></span></div>
+    <div class="container ai-intro-inner">
+      <h1 class="ai-title" id="tc-title">{{ tc.title }}</h1>
+      {% if tc.lead %}<p class="ai-lead">{{ tc.lead }}</p>{% endif %}
+    </div>
+  </section>
+
+  {# ---------- The ten checks (same numbered list as the Black Friday checklist) ---------- #}
+  {% if tc.checks %}
+  <section class="ai-section ai-soft" id="checks" aria-labelledby="tc-title">
+    <div class="container ai-narrow">
+      <ol class="ai-fixes">
+        {% for item in tc.checks %}
+        <li class="ai-fix">
+          <div class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">{{ loop.index }}</span><span>{{ item }}</span></div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+
+  {# ---------- Call to action, then the demo page and the sample repo ---------- #}
+  {% if tc.cta_text %}
+  <section class="ai-section">
+    <div class="container ai-narrow">
+      <div class="ai-cta card">
+        <p>{{ tc.cta_text }}</p>
+        <div class="ai-actions">
+          {% if contact.email and tc.email_label %}
+          <a class="btn btn-primary btn-lg" href="mailto:{{ contact.email }}?subject={{ tc.email_subject | urlencode }}"
+             data-goatcounter-click="email-ten-checks" data-goatcounter-title="Email (Ten checks page)">{{ tc.email_label }}</a>
+          {% endif %}
+          {% if tc.demo_link and tc.demo_link.url %}
+          <a class="btn btn-ghost btn-sm" href="{{ root }}{{ tc.demo_link.url }}"
+             data-goatcounter-click="ten-checks-cleanup-demo" data-goatcounter-title="Data Cleanup Demo (Ten checks page)">
+            {{ tc.demo_link.label }} <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          {% endif %}
+          {% if tc.repo_link and tc.repo_link.url %}
+          <a class="btn btn-ghost btn-sm" href="{{ tc.repo_link.url }}" target="_blank" rel="noopener"
+             data-goatcounter-click="ten-checks-sample-repo" data-goatcounter-title="Sample repo on GitHub (Ten checks page)">
+            {{ tc.repo_link.label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer class="not-found-footer ai-footer">
+  <div class="container ai-footer-inner">
+    <div>
+      {% if footer.copyright %}<p>{{ footer.copyright | no_translate }}</p>{% endif %}
+      {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
+    </div>
+  </div>
+</footer>
+{% endblock %}
