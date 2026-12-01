@@ -519,6 +519,12 @@ contact:
   calls: "Available for calls on Zoom or Google Meet"
   booking_url: "https://calendar.app.google/fwpRjwe6mynyjp12A"  # e.g. a Calendly link – empty hides every "Book a call" button
 
+# schema.org ProfessionalService (homepage JSON-LD only). Other fields come from meta, contact and services.
+service_schema:  # not "service_jsonld": that name is the rendered block passed to the template
+  area_served: "Worldwide (remote)"
+  address_locality: "Kyrenia"
+  address_country: "CY"
+
 faq:
   title: "FAQ"  # empty items list hides the section
   # links: turn a phrase in the answer into a link.
