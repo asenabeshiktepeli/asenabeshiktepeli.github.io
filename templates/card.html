@@ -3,7 +3,7 @@
 
 {# /card/: digital business card (one phone screen). Texts: content.yaml "card".
    Contact details come from contact.* and meta.url only. No page script.
-   GoatCounter click events: card-view-work, card-linkedin, card-github, card-upwork, card-email, card-save-contact. #}
+   GoatCounter click events: card-view-work, card-cleanup-demo, card-email-rows, card-linkedin, card-github, card-upwork, card-email, card-save-contact. #}
 {% set c = card %}
 {% set site_url = (meta.url or "").rstrip("/") ~ "/" %}
 
@@ -24,6 +24,15 @@
       {% if c.work_label %}
       <a class="btn btn-primary btn-lg bcard-btn" href="{{ root }}"
          data-goatcounter-click="card-view-work" data-goatcounter-title="View my work (card)">{{ c.work_label }} <span class="btn-arrow" aria-hidden="true">→</span></a>
+      {% endif %}
+      {% if c.demo_label and c.demo_url %}
+      <a class="btn btn-ghost btn-lg bcard-btn" href="{{ root }}{{ c.demo_url }}"
+         data-goatcounter-click="card-cleanup-demo" data-goatcounter-title="Try the cleanup demo (card)">{{ c.demo_label }} <span class="btn-arrow" aria-hidden="true">→</span></a>
+      {% endif %}
+      {% if contact.email and c.rows_label %}
+      {# plain mailto: to contact.email (same address as "Email me"), with a fixed subject #}
+      <a class="btn btn-ghost btn-lg bcard-btn" href="mailto:{{ contact.email }}?subject={{ c.rows_subject | urlencode }}"
+         data-goatcounter-click="card-email-rows" data-goatcounter-title="Send me up to 100 rows (card)">{{ c.rows_label }}</a>
       {% endif %}
       {% if contact.linkedin and c.linkedin_label %}
       <a class="btn btn-ghost btn-lg bcard-btn" href="{{ contact.linkedin }}" target="_blank" rel="noopener noreferrer"
