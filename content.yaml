@@ -527,7 +527,7 @@ faq:
         - text: "book a 15-min call"
           href: "booking"
     - question: "Can I see examples of your work?"
-      answer: "Yes. The Selected work section has eight sample projects built with fictional data. Each one has a link, screenshots or a short video you can open."
+      answer: "Yes. The Selected work section has sample projects built with fictional data. Each one has a link, screenshots or a short video you can open."
       links:
         - text: "Selected work"
           href: "#portfolio"
