@@ -94,6 +94,67 @@ test("built page: nameless input, live results, no click events", () => {
   assert.ok(!/data-goatcounter-click/.test(html.slice(html.indexOf("<main"), html.indexOf("</main>"))), "no click events on the page");
 });
 
+// ---------- Floating "Ask about Asena" button (templates/base.html) ----------
+const DOCS = path.join(ROOT, "docs");
+function builtPages(dir = DOCS) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === "static" ? [] : builtPages(full);
+    return entry.name.endsWith(".html") && fs.readFileSync(full, "utf8").includes("<html") ? [full] : [];
+  });
+}
+const FAB = /<a class="ask-fab"[\s\S]*?<\/a>/g;
+
+test("floating Ask button: once on every page except /ask/, as a plain link to /ask/", () => {
+  const pages = builtPages();
+  assert.ok(pages.length >= 9, `expected the built pages, found ${pages.length}`);
+  for (const file of pages) {
+    const html = fs.readFileSync(file, "utf8");
+    const fabs = html.match(FAB) || [];
+    const isAsk = path.relative(DOCS, file).replace(/\\/g, "/") === "ask/index.html";
+    assert.equal(fabs.length, isAsk ? 0 : 1, path.relative(DOCS, file));
+    if (!isAsk) {
+      assert.match(fabs[0], /^<a class="ask-fab" href="\/ask\/" aria-label="Ask about Asena \(verified facts only\)">/);
+    }
+  }
+});
+
+test("floating Ask button: inline SVG robot, no tracking, no outside request, no contact data", () => {
+  const fab = fs.readFileSync(path.join(DOCS, "index.html"), "utf8").match(FAB)[0];
+  assert.match(fab, /<svg[^>]*aria-hidden="true"/);
+  assert.match(fab, /stroke="currentColor"/);
+  for (const banned of ["<img", "<use", "<script", "http", "//", "data-goatcounter", "onclick", "mailto:", "tel:", "xlink:href"]) {
+    assert.ok(!fab.replace('href="/ask/"', "").includes(banned), `button must not contain ${banned}`);
+  }
+  const outsideDrawing = fab.replace(/<svg[\s\S]*?<\/svg>/, "");  // SVG coordinates ("0 0 32 32") are not phone numbers
+  assert.ok(!/[\w.+-]+@[\w-]+\.[\w.-]+/.test(outsideDrawing), "no email");
+  assert.ok(!/\+?\d[\d ()./-]{7,}\d/.test(outsideDrawing), "no phone number");
+  assert.match(fab, /Ask about Asena<\/span>/);
+  assert.match(fab, /verified facts only<\/span>/);
+});
+
+test("floating Ask button: texts come from content.yaml, styles are icon-only under 600px and hidden in print", () => {
+  const base = fs.readFileSync(path.join(ROOT, "templates", "base.html"), "utf8").replace(/\{#[\s\S]*?#\}/g, "");  // Jinja comments are never rendered
+  assert.ok(!base.includes("Ask about Asena") && !base.includes("verified facts only"), "no fixed texts in base.html");
+  const css = fs.readFileSync(path.join(ROOT, "static", "css", "style.css"), "utf8");
+  const block = css.slice(css.indexOf("Floating Ask button"));
+  assert.match(block, /@media \(max-width: 599px\)[\s\S]*?\.ask-fab-text\s*\{\s*display: none;/);
+  assert.match(block, /@media print[\s\S]*?\.ask-fab[\s\S]*?display: none !important;/);
+  assert.match(block, /min-height: 56px/);
+  assert.ok(!/url\(/.test(block), "no outside files in the button styles");
+});
+
+test("no page loads anything from outside except the GoatCounter script it already had", () => {
+  const resource = /<(script|link|img|iframe|video|audio|source|embed|object)\b[^>]*\s(?:src|href|data)="((?:https?:)?\/\/[^"]+)"[^>]*>/g;
+  for (const file of builtPages()) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const [whole, tag, url] of html.matchAll(resource)) {
+      if (tag === "link" && /rel="canonical"/.test(whole)) continue;  // the page's own address, not a download
+      assert.equal(url, "//gc.zgo.at/count.v4.js", `${path.relative(DOCS, file)}: outside request ${url}`);
+    }
+  }
+});
+
 test("/ask/ is public: in the sitemap, no noindex, linked once from the homepage footer", () => {
   const html = fs.readFileSync(path.join(ROOT, "docs", "ask", "index.html"), "utf8");
   assert.ok(!/<meta name="robots"[^>]*noindex/i.test(html), "no noindex on /ask/");

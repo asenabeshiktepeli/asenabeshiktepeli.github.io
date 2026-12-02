@@ -1041,6 +1041,15 @@ ask:
   noscript: "This page needs JavaScript. Everything it can show is also on the homepage."
   back_home: "Back to homepage"
 
+# Floating "Ask about Asena" button, bottom right on every page except /ask/ itself (templates/base.html).
+# A plain link: no script, no tracking. On screens under 600px only the robot icon shows.
+# The homepage footer text link (footer.ask_link) stays as well.
+ask_fab:
+  url: "/ask/"
+  label: "Ask about Asena"
+  note: "verified facts only"
+  aria_label: "Ask about Asena (verified facts only)"
+
 footer:
   cta: "Your customers, orders and data, in good hands."
   copyright: "© 2026 Asena Beshiktepeli"

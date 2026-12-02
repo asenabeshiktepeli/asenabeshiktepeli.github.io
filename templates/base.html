@@ -58,6 +58,29 @@
 </head>
 <body>
   {% block body %}{% endblock %}
+  {# Floating "Ask about Asena" button: every page except /ask/ itself. Texts: content.yaml "ask_fab".
+     A plain link (no script, no tracking attribute, no outside file). The robot is an original inline SVG
+     drawn in currentColor. Styles: "Floating Ask button" in style.css (icon only under 600px, hidden in print).
+     It comes after the page content, so on the homepage it can sit above the sticky "Get in touch" button. #}
+  {% if page != "ask" and ask_fab and ask_fab.url and ask_fab.label %}
+  <a class="ask-fab" href="{{ ask_fab.url }}" aria-label="{{ ask_fab.aria_label or ask_fab.label }}">
+    <span class="ask-fab-icon">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="4" r="2" fill="currentColor" stroke="none"/>
+        <path d="M16 6v4"/>
+        <rect x="6" y="10" width="20" height="16" rx="4"/>
+        <circle cx="12" cy="17" r="2" fill="currentColor" stroke="none"/>
+        <circle cx="20" cy="17" r="2" fill="currentColor" stroke="none"/>
+        <path d="M12.5 21.5q3.5 2.5 7 0"/>
+      </svg>
+    </span>
+    <span class="ask-fab-text">
+      <span class="ask-fab-label">{{ ask_fab.label }}</span>
+      {% if ask_fab.note %}<span class="ask-fab-note">{{ ask_fab.note }}</span>{% endif %}
+    </span>
+  </a>
+  {% endif %}
   <script src="{{ root }}static/js/main.js" defer></script>
   {% block scripts %}{% endblock %}{# page-only scripts #}
   {# GoatCounter: cookie-free visit counter (~3.3 KB gzipped, async). It skips localhost and file://.
