@@ -72,8 +72,9 @@ test("BM25 settings and title weight", () => {
   assert.equal(ask.settings.B, 0.75);
   assert.equal(ask.settings.MIN_COVERAGE, 0.6);
   const doc = index.docs.find((d) => d.passage.id === "portfolio-items-10");
-  const inText = ask.tokenize(doc.passage.text).filter((t) => t === "helper").length;
-  assert.equal(doc.tf.get("helper"), inText + 2, "title words count twice");
+  const term = ask.tokenize("helper")[0];  // the indexed (stemmed) form of the title word "Helper"
+  const inText = ask.tokenize(doc.passage.text).filter((t) => t === term).length;
+  assert.equal(doc.tf.get(term), inText + 2, "title words count twice");
 });
 
 test("privacy: one request (passages.json), no storage, no beacons, no innerHTML", () => {

@@ -58,7 +58,7 @@ const results = golden.map((q) => {
   const trap = !!q.expect.fallback;
   const ok = trap ? r.status === "fallback" : r.status === "answer" && r.passages[0].id === q.expect.passage;
   const rank = !trap && r.status === "answer" ? r.passages.findIndex((p) => p.id === q.expect.passage) + 1 : 0;
-  return { q, ok, trap, got: describe(r), rank, falsePositive: trap && r.status === "answer" };
+  return { q, ok, trap, got: describe(r), rank, shown: r.passages.length, falsePositive: trap && r.status === "answer" };
 });
 
 const failures = results.filter((x) => !x.ok);
@@ -78,6 +78,12 @@ const pct = (set) => {
 };
 const falsePositives = results.filter((x) => x.falsePositive);
 const traps = results.filter((x) => x.trap);
-console.log(`\nTraps answered by mistake: ${falsePositives.length}/${traps.length}${falsePositives.length ? " -> " + falsePositives.map((x) => x.q.id).join(", ") : ""}`);
+// Metric only (never a failure): passages shown per answerable question (a fallback counts as 0).
+const avgShown = (set) => {
+  const rows = results.filter((x) => !x.trap && (!set || x.q.set === set));
+  return rows.length ? (rows.reduce((sum, x) => sum + (x.shown || 0), 0) / rows.length).toFixed(2) : "0.00";
+};
+console.log(`\nAverage passages shown per answerable question: all ${avgShown()} | dev ${avgShown("dev")} | holdout ${avgShown("holdout")}`);
+console.log(`Traps answered by mistake: ${falsePositives.length}/${traps.length}${falsePositives.length ? " -> " + falsePositives.map((x) => x.q.id).join(", ") : ""}`);
 console.log(`Accuracy: ${pct("dev")} | ${pct("holdout")}`);
 process.exitCode = falsePositives.length ? 1 : 0;
