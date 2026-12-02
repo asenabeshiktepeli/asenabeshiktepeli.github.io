@@ -29,6 +29,7 @@ OUT = ROOT / "docs"
 #   template: file in templates/ (extends base.html)
 #   path:     folder with a trailing slash, e.g. "ai-ready/"
 #   content:  content.yaml section with the page's meta_title and meta_description
+#   sitemap:  optional; False keeps the page out of sitemap.xml (default True)
 # Templates get root ("../") to prefix relative links, and page_path for canonical/og:url.
 PAGES = [
     {"template": "ai-ready.html", "path": "ai-ready/", "content": "ai_ready"},  # AI shopping assistant self-check
@@ -37,6 +38,7 @@ PAGES = [
     {"template": "cleanup-demo.html", "path": "cleanup-demo/", "content": "cleanup_demo"},  # in-browser data cleanup demo (synthetic data, not linked yet)
     {"template": "card.html", "path": "card/", "content": "card"},  # digital business card (not linked yet)
     {"template": "ten-checks.html", "path": "ten-checks/", "content": "ten_checks"},  # 10 checks before trusting an order export (not linked yet)
+    {"template": "ask.html", "path": "ask/", "content": "ask", "sitemap": False},  # answers only from passages.json; noindex, not linked
 ]
 
 # Proper names inside sentences that browser translation should leave alone.
@@ -467,7 +469,7 @@ def main():
         (OUT / path).mkdir(parents=True, exist_ok=True)
         (OUT / path / "index.html").write_text(html, encoding="utf-8")
 
-    write_seo_files(content.get("meta") or {}, ["", *(spec["path"] for spec in PAGES)])
+    write_seo_files(content.get("meta") or {}, ["", *(spec["path"] for spec in PAGES if spec.get("sitemap", True))])
 
     out_static = OUT / "static"
     if out_static.exists():
