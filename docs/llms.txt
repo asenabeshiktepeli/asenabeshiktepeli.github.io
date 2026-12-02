@@ -1,0 +1,57 @@
+# Asena Beshiktepeli
+
+> I turn messy order exports into a clean sheet and a one-page summary, and flag what needs your decision.
+
+## Services
+
+Customer Support. Clear, friendly replies to customer emails and messages, including complaints and returns. Replies to email, chat and marketplace messages in your tone. Complaints and returns handled with clear next steps. Refunds and special cases escalated to you. AI-assisted first drafts, always reviewed before sending.
+
+Order & Shipping Tracking. Keeping every order visible from purchase to delivery, and following up on delays. Daily order status check and follow-up list. Customers told about delays before they ask. Carrier follow-up on stalled parcels.
+
+Quotes & Invoices. Preparing quotes and proformas, tracking invoices and following up on payments. Quotes and proformas prepared from your price list. Invoices tracked until they are paid. Polite, timely payment reminders.
+
+Data Entry & Spreadsheet Reports. Clean, organised spreadsheets and simple reports in Excel and Google Sheets. Product, order and customer data entry. Duplicates and inconsistent formats cleaned up. Simple reports in Excel or Google Sheets.
+
+## Sample projects
+
+Customer Request Automation (n8n). Sample project. A customer request form with automated follow-up. n8n creates an Asana task with priority and a due date, adds a follow-up reminder to Google Calendar and logs the request in Google Sheets. An hourly workflow marks the log as Done when the task is completed in Asana. Tools: n8n, Asana, Google Calendar, Google Sheets.
+
+Support Quality Lab. Sample project. A reporting pipeline for a support inbox: response times, SLA breaches and satisfaction, plus a rubric for rating AI-drafted replies. Built on simulated data: 400 tickets, business-hour measurement, 95% confidence intervals, and a plain note on what the numbers can and cannot show. Tools: Python, matplotlib, CSV.
+
+Order Tracking Sheet. Sample project. A Google Sheets tracker showing each order's status, shipping date and follow-up notes. A Google Sheets tracker that shows each order's status, shipping date and follow-up notes at a glance. Tools: Google Sheets.
+
+AI-Assisted Reply Drafting. Sample project. How I use AI for first drafts of customer replies and check each one against store policy before it is sent. How I use AI for first drafts of customer replies, and how I check every draft against store policy before it is sent. Four examples show the AI draft, the reviewed reply and what I changed and why. Tools: Google Docs, AI assistant.
+
+AI shopping assistant readiness check. Sample project. A 10-question self-check for small online shops, with a score, the top 3 gaps and plain-language policy templates. A 10-question self-check for small online shops: can AI shopping assistants find clear shipping, returns, FAQ and product information? It gives a score and the top 3 gaps, with plain-language policy and FAQ templates and a before/after example on a fictional store. It runs in the browser and saves nothing. Tools: HTML, CSS, JavaScript, Python.
+
+Data Cleanup Before/After. Sample project. A messy customer export cleaned with reusable formulas, with every change logged and checked. A messy customer export cleaned with reusable formulas: duplicates found automatically, names split, dates, countries and amounts standardised, every change logged and every row checked against the final list. Tools: Google Sheets.
+
+Order list cleanup. Sample project (fictional data). A messy e-commerce order list cleaned with Python (pandas) and OpenRefine: 65 rows in, 61 out, 339 changes logged, and 27 unclear items flagged for human review instead of guessed. Tools: Python, pandas, OpenRefine.
+
+HubSpot Support Workflow. Sample project. A practice HubSpot help desk for a fictional online shop: 8 tickets moved through a pipeline and tracked on a dashboard. A practice HubSpot help desk for a fictional online shop: 8 support tickets for delays, returns, refunds and damaged items, answered with reply snippets and moved through a ticket pipeline (New, Waiting on contact, Waiting on us, Closed), then tracked on a service dashboard by status, category and source. Test data and replies were loaded with Python through the HubSpot API. Tools: HubSpot, Python.
+
+Jira Partner Support Desk. Sample project. A practice Jira Service Management desk for fictional bank and payment partners, with SLA goals for first response and resolution. A practice Jira Service Management desk for fictional bank and payment partners: incidents and service requests with urgency and impact, internal notes kept separate from partner-facing replies, and SLA goals for first response and resolution that pause while waiting for the customer. The screenshots show a breached SLA, a paused SLA and an SLA met. Tools: Jira Service Management.
+
+Customer Support Response Library. Sample project. A support playbook for a small online shop: 10 reply templates with response time targets and escalation rules. A support playbook for a small online shop: 10 reply templates for order updates, delays, returns and complaints, with response time targets, escalation rules and store policy fields. Tools: Google Docs.
+
+Order Reply Helper. Sample project. A small browser tool that turns an order situation into a clear, polite customer reply. A small browser tool for common e-commerce support questions: order received, shipped, delayed, not received, wrong item and return. Pick the situation, fill in the order details and it writes a polite reply you can copy. The templates are written by me. It runs in your browser, uses no real customer data and saves nothing. Tools: HTML, CSS, JavaScript.
+
+## Experience
+
+Sales & After-Sales Support Consultant · Cagra Co LTD · Nov 2018 – Aug 2026. Building materials and interior decoration supplies. 60% · Approximate growth in my international client base. 120% · Of internal sales targets reached, in multiple years. Customer questions by email, WhatsApp, phone and face to face, from local and international clients. Order tracking and shipping coordination until delivery. Complaints and returns. Quotes and proformas. Invoice and payment follow-up in Logo Tiger 3. Tables and reports in Excel and Google Sheets. Entry-level Logo training for new colleagues.
+
+## Certifications
+
+HubSpot Service Hub Software Certified · HubSpot Academy · Nov 2026 · valid until Dec 2027. Help desk, ticket pipelines, routing, SLAs and service reporting in HubSpot.
+
+Google Advanced Data Analytics Certificate · Google (Coursera) · May 2026.
+
+ALX Virtual Assistant Programme – Certificate of Achievement · ALX · Nov 2025. 10-week programme in Virtual Assistance Skills in the Digital Age.
+
+## Tools
+
+Tools: Logo Tiger 3, HubSpot Service Hub (certified), Jira Service Management (practice), Microsoft Excel, Google Sheets, Google Docs, Google Slides, Google Drive, Google Calendar, Gmail, Trello, Asana, Notion, Slack, Zoom, Google Meet, n8n, Python, VS Code, SQLite, Git & GitHub, Claude & AI assistants.
+
+## Languages
+
+Turkish – Native. English – B2 (Upper-intermediate).

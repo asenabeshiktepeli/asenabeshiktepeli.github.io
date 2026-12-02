@@ -1,7 +1,7 @@
 """Build the site: content.yaml + templates/ -> docs/index.html, docs/404.html and the
 pages in PAGES (docs/<path>index.html), static/ -> docs/static/, plus docs/robots.txt,
-docs/sitemap.xml, docs/static/facts.json (allow-listed content.yaml fields only) and
-docs/static/passages.json (the same facts grouped for search).
+docs/sitemap.xml, docs/static/facts.json (allow-listed content.yaml fields only),
+docs/static/passages.json (the same facts grouped for search) and docs/llms.txt (from the passages).
 
 Run: .\\.venv\\Scripts\\python.exe build.py
 """
@@ -158,12 +158,20 @@ def profile_links(contact):
             for url in (contact.get("github"), contact.get("linkedin"), contact.get("upwork")) if url]
 
 
-def person_jsonld(content):
-    """schema.org Person for search engines (homepage only), built only from content.yaml.
+def passage_fact_texts(facts, passages, passage_id):
+    """Texts of the facts one passage is made of, in order (empty when the passage is missing)."""
+    by_id = {fact["id"]: fact["text"] for fact in facts}
+    passage = next((p for p in passages if p["id"] == passage_id), None)
+    return [by_id[i] for i in passage["fact_ids"] if i in by_id] if passage else []
 
-    Deliberately minimal: name, jobTitle and description exactly as shown in the hero, the site URL
-    and the public profile links from Contact (without ?query or #fragment). No email, address,
-    languages, images, employers or certificates.
+
+def person_jsonld(content, facts=(), passages=()):
+    """schema.org Person for search engines (homepage only), built only from content.yaml and the passages.
+
+    Deliberately minimal: name, jobTitle and description exactly as shown in the hero, the site URL,
+    knowsLanguage (languages passage: "Turkish – Native" -> "Turkish"), knowsAbout (tools passage) and
+    the public profile links from Contact (without ?query or #fragment). No email, address, telephone,
+    images, employers or certificates.
     """
     meta = content.get("meta") or {}
     hero = content.get("hero") or {}
@@ -179,6 +187,12 @@ def person_jsonld(content):
         person["description"] = hero["value_proposition"]
     if meta.get("url"):
         person["url"] = meta["url"].rstrip("/") + "/"
+    languages = [text.split("–")[0].strip() for text in passage_fact_texts(facts, passages, "contact-languages")]
+    if languages:
+        person["knowsLanguage"] = languages
+    tools = passage_fact_texts(facts, passages, "tools")
+    if tools:
+        person["knowsAbout"] = tools
 
     same_as = profile_links(contact)
     if same_as:
@@ -383,6 +397,37 @@ def build_passages(facts):
     return passages
 
 
+# docs/llms.txt: a plain-text overview for AI tools, built ONLY from the passages (and the facts they
+# are made of), never from content.yaml. No links and no contact data; sample projects keep their label.
+LLMS_SECTIONS = (
+    ("Services", re.compile(r"^services-items-\d+$")),
+    ("Sample projects", re.compile(r"^portfolio-items-\d+$")),
+    ("Experience", re.compile(r"^experience-items-\d+$")),
+    ("Certifications", re.compile(r"^certifications-items-\d+$")),
+    ("Tools", re.compile(r"^tools$")),
+    ("Languages", re.compile(r"^contact-languages$")),
+)
+
+
+def build_llms(facts, passages):
+    """'# name', '> value proposition' (both from the hero passage), then one '## ' section per group."""
+    by_id = {fact["id"]: fact["text"] for fact in facts}
+    hero = next((p for p in passages if p["id"] == "hero"), {"fact_ids": []})
+    if "hero-name" not in hero["fact_ids"]:
+        raise SystemExit("llms.txt: the hero passage has no name")
+    lines = [f"# {by_id['hero-name']}", ""]
+    if "hero-value-proposition" in hero["fact_ids"]:
+        lines += [f"> {by_id['hero-value-proposition']}", ""]
+    for heading, pattern in LLMS_SECTIONS:
+        chosen = [p for p in passages if pattern.match(p["id"])]
+        if chosen:
+            lines += [f"## {heading}", ""] + [line for p in chosen for line in (p["text"], "")]
+    text = "\n".join(lines).rstrip() + "\n"
+    if FACTS_BLOCKED.search(text):
+        raise SystemExit("llms.txt: looks like contact data or a link")
+    return text
+
+
 def last_content_change():
     """Newest modification date of content.yaml, templates/ and static/.
 
@@ -447,8 +492,11 @@ def main():
     env.filters["image_size"] = image_size
 
     OUT.mkdir(exist_ok=True)
+    # Allow-listed facts and their passages; the Person JSON-LD and llms.txt are built from them.
+    facts = build_facts(content)
+    passages = build_passages(facts)
     home = env.get_template("index.html").render(
-        **content, page="home", person_jsonld=person_jsonld(content), website_jsonld=website_jsonld(content),
+        **content, page="home", person_jsonld=person_jsonld(content, facts, passages), website_jsonld=website_jsonld(content),
         service_jsonld=service_jsonld(content),
     )
     (OUT / "index.html").write_text(home, encoding="utf-8")
@@ -477,9 +525,9 @@ def main():
     shutil.copytree(STATIC, out_static)
 
     # Public facts (allow-listed content.yaml fields only), written after the copy above replaced docs/static/.
-    facts = build_facts(content)
     (out_static / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out_static / "passages.json").write_text(json.dumps(build_passages(facts), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_static / "passages.json").write_text(json.dumps(passages, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "llms.txt").write_text(build_llms(facts, passages), encoding="utf-8")
 
     # n8n sample workflows (JSON + README), served from the site itself.
     if N8N_FILES.is_dir():
