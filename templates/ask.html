@@ -5,12 +5,8 @@
    (ai-ready.css + cleanup-demo.css "cd-" form classes; no CSS of its own).
    static/ask.js answers only from static/passages.json: passages word for word, never written or summarised.
    Privacy: the question field has no name and the form never submits, so nothing typed reaches a URL,
-   a server or GoatCounter. noindex; not in the menu or the sitemap, not linked from other pages. #}
+   a server or GoatCounter. Indexed and in the sitemap; linked from the homepage footer only (not the menu). #}
 {% set ak = ask %}
-
-{% block head_start %}
-  <meta name="robots" content="noindex">
-{% endblock %}
 
 {% block head_end %}
   <link rel="stylesheet" href="{{ root }}static/css/ai-ready.css">
