@@ -1021,6 +1021,26 @@ card:
   qr: "static/card/site-qr.png"
   qr_alt: "QR code linking to asenabeshiktepeli.github.io"
 
+# "Ask about Asena": a separate page at /ask/ (build.py PAGES, kept out of the sitemap; noindex).
+# Answers come only from docs/static/passages.json via static/ask.js: matching passages are shown word
+# for word, never written or summarised. Not in the menu and not linked from other pages.
+ask:
+  meta_title: "Ask about Asena – verified facts only"
+  meta_description: "Ask a question about Asena's work. Matching passages from this site are shown word for word. Nothing you type is saved or sent."
+  title: "Ask about Asena"
+  lead: "Ask about my services, sample projects, experience, certifications, tools or languages. You get the matching passages from this site, word for word."
+  note: "Answers come only from verified facts on this site. Nothing you type is saved or sent."
+  input_label: "Your question"
+  input_hint: "For example: Which tools do you use?"
+  button: "Ask"
+  source: "Source:"  # shown before each passage's title
+  fallback: "I don't have that in my verified information."
+  not_found: "Not found:"  # followed by the words that are not in the verified facts
+  contact: "Ask me directly in the contact section"  # links to the homepage's #contact
+  load_error: "The verified facts could not be loaded. Please try again later."
+  noscript: "This page needs JavaScript. Everything it can show is also on the homepage."
+  back_home: "Back to homepage"
+
 footer:
   cta: "Your customers, orders and data, in good hands."
   copyright: "© 2026 Asena Beshiktepeli"

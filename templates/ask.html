@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{# /ask/: "Ask about Asena". Texts: content.yaml "ask". Layout and stylesheets as /cleanup-demo/
+   (ai-ready.css + cleanup-demo.css "cd-" form classes; no CSS of its own).
+   static/ask.js answers only from static/passages.json: passages word for word, never written or summarised.
+   Privacy: the question field has no name and the form never submits, so nothing typed reaches a URL,
+   a server or GoatCounter. noindex; not in the menu or the sitemap, not linked from other pages. #}
+{% set ak = ask %}
+
+{% block head_start %}
+  <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block head_end %}
+  <link rel="stylesheet" href="{{ root }}static/css/ai-ready.css">
+  <link rel="stylesheet" href="{{ root }}static/css/cleanup-demo.css">
+{% endblock %}
+
+{% block body %}
+{% if ui.skip_to_content %}<a class="skip-link" href="#ask">{{ ui.skip_to_content }}</a>{% endif %}
+<header class="site-header is-scrolled">
+  <nav class="bar bar-simple container" aria-label="Main">
+    <a class="brand" href="{{ root }}" translate="no">
+      {{ m.brand_mark() }}
+      <span class="brand-name">{{ nav.brand }}</span>
+    </a>
+  </nav>
+</header>
+
+<main class="ai-page">
+
+  {# ---------- Intro ---------- #}
+  <section class="ai-intro" aria-labelledby="ask-title">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grid-lines"></span></div>
+    <div class="container ai-intro-inner">
+      <h1 class="ai-title" id="ask-title">{{ ak.title }}</h1>
+      {% if ak.lead %}<p class="ai-lead">{{ ak.lead }}</p>{% endif %}
+    </div>
+  </section>
+
+  {# ---------- Question and results ---------- #}
+  <section class="ai-section ai-soft" id="ask" aria-label="{{ ak.title }}">
+    <div class="container ai-narrow">
+      {% if ak.note %}<p class="ai-callout">{{ ak.note }}</p>{% endif %}
+      <div class="cd-demo" data-ask
+           data-source="{{ root }}static/passages.json"
+           data-contact="{{ root }}#contact"
+           data-messages='{{ {"source": ak.source, "fallback": ak.fallback, "not_found": ak.not_found, "contact": ak.contact, "load_error": ak.load_error} | tojson }}'>
+        <form class="cd-demo" data-ask-form role="search" aria-label="{{ ak.title }}">
+          <label class="cd-label" for="ask-input">{{ ak.input_label }}</label>
+          {% if ak.input_hint %}<p class="cd-hint" id="ask-hint">{{ ak.input_hint }}</p>{% endif %}
+          {# no name attribute: even without JavaScript the question is never added to a URL #}
+          <input class="cd-input" id="ask-input" type="text" data-ask-input maxlength="200"
+                 autocomplete="off" spellcheck="false"{% if ak.input_hint %} aria-describedby="ask-hint"{% endif %}
+                 style="min-height: 0; white-space: normal; font-family: inherit; font-size: 1rem;">
+          <div class="cd-actions">
+            <button class="btn btn-primary btn-sm" type="submit">{{ ak.button }}</button>
+          </div>
+        </form>
+        <noscript><p class="ai-callout cd-noscript">{{ ak.noscript }}</p></noscript>
+        {# Filled by ask.js; announced politely after each question #}
+        <div class="cd-results" data-ask-results aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="not-found-footer ai-footer">
+  <div class="container ai-footer-inner">
+    <div>
+      {% if footer.copyright %}<p>{{ footer.copyright | no_translate }}</p>{% endif %}
+      {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
+    </div>
+    {% if ak.back_home %}<a href="{{ root }}"><span aria-hidden="true">←</span> {{ ak.back_home }}</a>{% endif %}
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ root }}static/ask.js" defer></script>
+{% endblock %}
