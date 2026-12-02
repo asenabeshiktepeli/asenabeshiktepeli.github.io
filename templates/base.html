@@ -59,10 +59,12 @@
 <body>
   {% block body %}{% endblock %}
   {# Floating "Ask about Asena" button: every page except /ask/ itself. Texts: content.yaml "ask_fab".
-     A plain link (no script, no tracking attribute, no outside file). The robot is an original inline SVG
-     drawn in currentColor. Styles: "Floating Ask button" in style.css (icon only under 600px, hidden in print).
+     A plain link to /ask/ (no tracking attribute, no outside file); static/chat.js turns a plain left click
+     into opening the chat panel below. The robot is an original inline SVG drawn in currentColor.
+     Styles: "Floating Ask button" and "Ask chat panel" in style.css (icon only under 600px, hidden in print).
      It comes after the page content, so on the homepage it can sit above the sticky "Get in touch" button. #}
-  {% if page != "ask" and ask_fab and ask_fab.url and ask_fab.label %}
+  {% set show_ask_fab = page != "ask" and ask_fab and ask_fab.url and ask_fab.label %}
+  {% if show_ask_fab %}
   <a class="ask-fab" href="{{ ask_fab.url }}" aria-label="{{ ask_fab.aria_label or ask_fab.label }}">
     <span class="ask-fab-icon">
       <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"
@@ -80,8 +82,35 @@
       {% if ask_fab.note %}<span class="ask-fab-note">{{ ask_fab.note }}</span>{% endif %}
     </span>
   </a>
+  {# Chat panel, opened by the button above (static/chat.js). Hidden until opened, so without JavaScript
+     nothing shows and the button simply goes to /ask/. Same search and messages as /ask/ (content.yaml
+     "ask"); passages.json is fetched only when the panel is first opened. Nothing typed is sent or stored. #}
+  <div class="ask-chat" id="ask-chat" role="dialog" aria-modal="false" aria-label="{{ ask_fab.panel_title }}" hidden
+       data-ask-chat
+       data-source="{{ root }}static/passages.json"
+       data-contact="{{ root }}#contact"
+       data-messages='{{ {"source": ask.source, "fallback": ask.fallback, "not_found": ask.not_found, "contact": ask.contact, "load_error": ask.load_error, "you": ask_fab.you_label, "answer": ask_fab.answer_label} | tojson }}'>
+    <div class="ask-chat-head">
+      <div>
+        <p class="ask-chat-title">{{ ask_fab.panel_title }}</p>
+        {% if ask_fab.panel_note %}<p class="ask-chat-note">{{ ask_fab.panel_note }}</p>{% endif %}
+      </div>
+      <button class="ask-chat-close" type="button" data-ask-chat-close aria-label="{{ ask_fab.close_label }}"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="ask-chat-log" data-ask-chat-log aria-live="polite"></div>
+    <form class="ask-chat-form" data-ask-chat-form>
+      <label class="visually-hidden" for="ask-chat-input">{{ ask.input_label }}</label>
+      {# no name attribute: the question never reaches a URL #}
+      <input class="ask-chat-input" id="ask-chat-input" type="text" data-ask-chat-input maxlength="200" autocomplete="off" spellcheck="false">
+      <button class="btn btn-primary ask-chat-send" type="submit">{{ ask.button }}</button>
+    </form>
+  </div>
   {% endif %}
   <script src="{{ root }}static/js/main.js" defer></script>
+  {% if show_ask_fab %}
+  <script src="{{ root }}static/ask-core.js" defer></script>
+  <script src="{{ root }}static/chat.js" defer></script>
+  {% endif %}
   {% block scripts %}{% endblock %}{# page-only scripts #}
   {# GoatCounter: cookie-free visit counter (~3.3 KB gzipped, async). It skips localhost and file://.
      Pinned to count.v4.js with SRI; hash from goatcounter.com/help/countjs-versions.

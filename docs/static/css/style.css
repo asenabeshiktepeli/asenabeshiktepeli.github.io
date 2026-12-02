@@ -4208,3 +4208,165 @@ body:has(.ask-fab) :is(.site-footer, .not-found-footer, .bcard-page)::after {
     display: none !important;
   }
 }
+
+/* ---------- Ask chat panel (templates/base.html + static/chat.js) ----------
+   Opens above the floating button (desktop, about 380px wide) or as a bottom sheet under 600px
+   (full width, at most 80% of the screen). No animation at all. Text: --text and --muted on white
+   (17:1 and 7:1), white on --accent in the question bubbles (10.4:1). Hidden in print. */
+.ask-chat {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));  /* above the 56px button + 12px gap */
+  z-index: 52;  /* over the sticky "Get in touch" (50), under the mobile menu (55) and header (60) */
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(560px, calc(100vh - 170px));
+  max-height: min(560px, calc(100dvh - 170px));
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(11, 18, 32, 0.25);
+}
+
+.ask-chat[hidden] {
+  display: none;
+}
+
+.ask-chat-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ask-chat-title {
+  font-weight: 600;
+}
+
+.ask-chat-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.ask-chat-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ask-chat-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  font-size: 0.9375rem;
+}
+
+.ask-chat-msg {
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ask-chat-q {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ask-chat-a {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  background: var(--bg-soft);
+}
+
+.ask-chat-a p + p,
+.ask-chat-passage + .ask-chat-passage {
+  margin-top: 8px;
+}
+
+.ask-chat-passage + .ask-chat-passage {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.ask-chat-source {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.ask-chat-a a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.ask-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.ask-chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--faint);  /* 3.09:1 on white: the field's edge is visible */
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;  /* 16px: phones do not zoom in on focus */
+}
+
+.ask-chat-send {
+  flex: none;
+  min-height: 44px;
+}
+
+/* Homepage on phones and small tablets: also clear the sticky "Get in touch" while it is shown */
+@media (max-width: 767px) {
+  .sticky-contact:not([hidden]) ~ .ask-chat {
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Under 600px: a bottom sheet, full width, at most 80% of the screen */
+@media (max-width: 599px) {
+  .ask-chat,
+  .sticky-contact:not([hidden]) ~ .ask-chat {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 80vh;
+    max-height: 80dvh;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media print {
+  .ask-chat {
+    display: none !important;
+  }
+}

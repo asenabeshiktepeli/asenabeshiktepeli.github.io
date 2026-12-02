@@ -1042,13 +1042,20 @@ ask:
   back_home: "Back to homepage"
 
 # Floating "Ask about Asena" button, bottom right on every page except /ask/ itself (templates/base.html).
-# A plain link: no script, no tracking. On screens under 600px only the robot icon shows.
-# The homepage footer text link (footer.ask_link) stays as well.
+# A plain link to /ask/ (no tracking). With JavaScript a plain left click opens a small chat panel on the
+# same page instead (static/chat.js); without it, or with a modifier key or middle click, it opens /ask/.
+# The panel uses the same search and messages as /ask/ (the "ask" section above for its shared texts).
+# On screens under 600px only the robot icon shows. The homepage footer text link (footer.ask_link) stays.
 ask_fab:
   url: "/ask/"
   label: "Ask about Asena"
   note: "verified facts only"
   aria_label: "Ask about Asena (verified facts only)"
+  panel_title: "Ask about Asena"  # chat panel heading (also the dialog's accessible name)
+  panel_note: "Answers come only from verified facts."
+  close_label: "Close"  # the panel's close button (screen readers)
+  you_label: "You asked:"  # read before each question bubble (screen readers only)
+  answer_label: "From the verified facts:"  # read before each answer bubble (screen readers only)
 
 footer:
   cta: "Your customers, orders and data, in good hands."
