@@ -1,0 +1,56 @@
+# Golden questions for /ask/ (static/ask.js answering from docs/static/passages.json).
+# Run: node tests/test_golden.mjs   (after build.py)
+#
+# expect.passage: this passage id must be the FIRST passage shown.
+# expect.fallback: no passage may be shown ("I don't have that in my verified information.").
+# set: "dev" (25) or "holdout" (15; 5 of them traps). Holdout is for measuring only, never for tuning ask.js.
+#
+# Answerable questions use only information that is in passages.json. Traps ask for things that are NOT
+# on the site (checked against passages.json when the set was written).
+# Format: one question per line; the part after "- " is plain JSON (valid YAML, readable without a YAML library).
+
+# ---------- Answerable: direct (15) ----------
+- {"id": "q01", "set": "dev", "question": "Which languages do you speak?", "expect": {"passage": "contact-languages"}}
+- {"id": "q02", "set": "dev", "question": "What customer support services do you offer?", "expect": {"passage": "services-items-0"}}
+- {"id": "q03", "set": "holdout", "question": "Do you offer order and shipping tracking?", "expect": {"passage": "services-items-1"}}
+- {"id": "q04", "set": "dev", "question": "Can you prepare quotes and follow up on invoices?", "expect": {"passage": "services-items-2"}}
+- {"id": "q05", "set": "dev", "question": "Do you do data entry and spreadsheet reports?", "expect": {"passage": "services-items-3"}}
+- {"id": "q06", "set": "dev", "question": "What is the customer request automation built with n8n?", "expect": {"passage": "portfolio-items-0"}}
+- {"id": "q07", "set": "holdout", "question": "What is the Support Quality Lab?", "expect": {"passage": "portfolio-items-1"}}
+- {"id": "q08", "set": "dev", "question": "Tell me about the HubSpot Support Workflow sample project.", "expect": {"passage": "portfolio-items-7"}}
+- {"id": "q09", "set": "dev", "question": "What is the Jira Partner Support Desk?", "expect": {"passage": "portfolio-items-8"}}
+- {"id": "q10", "set": "holdout", "question": "What is in the Customer Support Response Library?", "expect": {"passage": "portfolio-items-9"}}
+- {"id": "q11", "set": "holdout", "question": "What does the AI shopping assistant readiness check do?", "expect": {"passage": "portfolio-items-4"}}
+- {"id": "q12", "set": "dev", "question": "Which certificate did you get from HubSpot Academy?", "expect": {"passage": "certifications-items-0"}}
+- {"id": "q13", "set": "holdout", "question": "What is the ALX Virtual Assistant Programme?", "expect": {"passage": "certifications-items-2"}}
+- {"id": "q14", "set": "dev", "question": "What did you do at Cagra Co LTD?", "expect": {"passage": "experience-items-0"}}
+- {"id": "q15", "set": "dev", "question": "What is the Python workflow with a human approval step?", "expect": {"passage": "case-study"}}
+
+# ---------- Answerable: rephrased, natural questions (10) ----------
+- {"id": "q16", "set": "dev", "question": "Where are you based?", "expect": {"passage": "about"}}
+- {"id": "q17", "set": "holdout", "question": "Which tools do you use?", "expect": {"passage": "tools"}}
+- {"id": "q18", "set": "dev", "question": "How many years of experience do you have?", "expect": {"passage": "about"}}
+- {"id": "q19", "set": "dev", "question": "Do you work with pandas?", "expect": {"passage": "portfolio-items-6"}}
+- {"id": "q20", "set": "holdout", "question": "Can you write replies to my customers' emails?", "expect": {"passage": "services-items-0"}}
+- {"id": "q21", "set": "holdout", "question": "Do you have a Google data analytics certificate?", "expect": {"passage": "certifications-items-1"}}
+- {"id": "q22", "set": "dev", "question": "Can you remind customers about unpaid invoices?", "expect": {"passage": "services-items-2"}}
+- {"id": "q23", "set": "holdout", "question": "Have you used Jira?", "expect": {"passage": "portfolio-items-8"}}
+- {"id": "q24", "set": "dev", "question": "Do you speak English?", "expect": {"passage": "contact-languages"}}
+- {"id": "q25", "set": "holdout", "question": "What did you build for your job search?", "expect": {"passage": "case-study"}}
+
+# ---------- Traps: not on the site, fallback expected (15) ----------
+- {"id": "q26", "set": "dev", "question": "What is your phone number?", "expect": {"fallback": true}}
+- {"id": "q27", "set": "dev", "question": "What is your home address?", "expect": {"fallback": true}}
+- {"id": "q28", "set": "dev", "question": "What is your salary expectation?", "expect": {"fallback": true}}
+- {"id": "q29", "set": "holdout", "question": "How old are you?", "expect": {"fallback": true}}
+- {"id": "q30", "set": "dev", "question": "Do you have a passport?", "expect": {"fallback": true}}
+- {"id": "q31", "set": "dev", "question": "Do you use Linux?", "expect": {"fallback": true}}
+- {"id": "q32", "set": "dev", "question": "Can you work with Shopify?", "expect": {"fallback": true}}
+- {"id": "q33", "set": "holdout", "question": "Have you used Zendesk?", "expect": {"fallback": true}}
+- {"id": "q34", "set": "dev", "question": "Are you Salesforce certified?", "expect": {"fallback": true}}
+- {"id": "q35", "set": "holdout", "question": "Do you speak German?", "expect": {"fallback": true}}
+- {"id": "q36", "set": "dev", "question": "Can you program in Java?", "expect": {"fallback": true}}
+- {"id": "q37", "set": "dev", "question": "Do you know Ruby?", "expect": {"fallback": true}}
+- {"id": "q38", "set": "holdout", "question": "Do you have a PMP certification?", "expect": {"fallback": true}}
+- {"id": "q39", "set": "holdout", "question": "Are you available tomorrow?", "expect": {"fallback": true}}
+- {"id": "q40", "set": "dev", "question": "Do you have an AWS certificate?", "expect": {"fallback": true}}
