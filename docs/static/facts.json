@@ -1,0 +1,902 @@
+[
+  {
+    "id": "hero-name",
+    "topic": "hero",
+    "text": "Asena Beshiktepeli",
+    "source": "hero.name"
+  },
+  {
+    "id": "hero-title",
+    "topic": "hero",
+    "text": "E-commerce Virtual Assistant & Customer Support",
+    "source": "hero.title"
+  },
+  {
+    "id": "hero-value-proposition",
+    "topic": "hero",
+    "text": "I turn messy order exports into a clean sheet and a one-page summary, and flag what needs your decision.",
+    "source": "hero.value_proposition"
+  },
+  {
+    "id": "hero-trust-0",
+    "topic": "hero",
+    "text": "Nearly 8 years in customer-facing sales and support",
+    "source": "hero.trust[0]"
+  },
+  {
+    "id": "hero-trust-1",
+    "topic": "hero",
+    "text": "HubSpot Service Hub certified",
+    "source": "hero.trust[1]"
+  },
+  {
+    "id": "hero-trust-2",
+    "topic": "hero",
+    "text": "Google Advanced Data Analytics certified",
+    "source": "hero.trust[2]"
+  },
+  {
+    "id": "hero-trust-3",
+    "topic": "hero",
+    "text": "ALX Virtual Assistant certified",
+    "source": "hero.trust[3]"
+  },
+  {
+    "id": "hero-trust-4",
+    "topic": "hero",
+    "text": "Turkish & English",
+    "source": "hero.trust[4]"
+  },
+  {
+    "id": "about-text-0",
+    "topic": "about",
+    "text": "I spent nearly 8 years on the customer side of a building materials and interior decoration business in Kyrenia, Cyprus: answering customers, preparing quotes, tracking orders until delivery and following up on payments.",
+    "source": "about.text[0]"
+  },
+  {
+    "id": "about-text-1",
+    "topic": "about",
+    "text": "Now I bring that experience to e-commerce businesses remotely, handling customer messages, order follow-ups and clean data, so you can focus on growing your business. I also build small automations with n8n and Python to take repetitive work off your list. I use AI for first drafts and cleanup scripts, and I check every output myself. Anything unclear is flagged for a person to decide, never guessed.",
+    "source": "about.text[1]"
+  },
+  {
+    "id": "about-text-2",
+    "topic": "about",
+    "text": "I'm open to a full-time remote role, and I also take on two small fixed-price setups for online shops.",
+    "source": "about.text[2]"
+  },
+  {
+    "id": "services-items-0-title",
+    "topic": "services: Customer Support",
+    "text": "Customer Support",
+    "source": "services.items[0].title"
+  },
+  {
+    "id": "services-items-1-title",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Order & Shipping Tracking",
+    "source": "services.items[1].title"
+  },
+  {
+    "id": "services-items-2-title",
+    "topic": "services: Quotes & Invoices",
+    "text": "Quotes & Invoices",
+    "source": "services.items[2].title"
+  },
+  {
+    "id": "services-items-3-title",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Data Entry & Spreadsheet Reports",
+    "source": "services.items[3].title"
+  },
+  {
+    "id": "services-items-0-text",
+    "topic": "services: Customer Support",
+    "text": "Clear, friendly replies to customer emails and messages, including complaints and returns.",
+    "source": "services.items[0].text"
+  },
+  {
+    "id": "services-items-1-text",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Keeping every order visible from purchase to delivery, and following up on delays.",
+    "source": "services.items[1].text"
+  },
+  {
+    "id": "services-items-2-text",
+    "topic": "services: Quotes & Invoices",
+    "text": "Preparing quotes and proformas, tracking invoices and following up on payments.",
+    "source": "services.items[2].text"
+  },
+  {
+    "id": "services-items-3-text",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Clean, organised spreadsheets and simple reports in Excel and Google Sheets.",
+    "source": "services.items[3].text"
+  },
+  {
+    "id": "services-items-0-includes-0",
+    "topic": "services: Customer Support",
+    "text": "Replies to email, chat and marketplace messages in your tone",
+    "source": "services.items[0].includes[0]"
+  },
+  {
+    "id": "services-items-0-includes-1",
+    "topic": "services: Customer Support",
+    "text": "Complaints and returns handled with clear next steps",
+    "source": "services.items[0].includes[1]"
+  },
+  {
+    "id": "services-items-0-includes-2",
+    "topic": "services: Customer Support",
+    "text": "Refunds and special cases escalated to you",
+    "source": "services.items[0].includes[2]"
+  },
+  {
+    "id": "services-items-0-includes-3",
+    "topic": "services: Customer Support",
+    "text": "AI-assisted first drafts, always reviewed before sending",
+    "source": "services.items[0].includes[3]"
+  },
+  {
+    "id": "services-items-1-includes-0",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Daily order status check and follow-up list",
+    "source": "services.items[1].includes[0]"
+  },
+  {
+    "id": "services-items-1-includes-1",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Customers told about delays before they ask",
+    "source": "services.items[1].includes[1]"
+  },
+  {
+    "id": "services-items-1-includes-2",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Carrier follow-up on stalled parcels",
+    "source": "services.items[1].includes[2]"
+  },
+  {
+    "id": "services-items-2-includes-0",
+    "topic": "services: Quotes & Invoices",
+    "text": "Quotes and proformas prepared from your price list",
+    "source": "services.items[2].includes[0]"
+  },
+  {
+    "id": "services-items-2-includes-1",
+    "topic": "services: Quotes & Invoices",
+    "text": "Invoices tracked until they are paid",
+    "source": "services.items[2].includes[1]"
+  },
+  {
+    "id": "services-items-2-includes-2",
+    "topic": "services: Quotes & Invoices",
+    "text": "Polite, timely payment reminders",
+    "source": "services.items[2].includes[2]"
+  },
+  {
+    "id": "services-items-3-includes-0",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Product, order and customer data entry",
+    "source": "services.items[3].includes[0]"
+  },
+  {
+    "id": "services-items-3-includes-1",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Duplicates and inconsistent formats cleaned up",
+    "source": "services.items[3].includes[1]"
+  },
+  {
+    "id": "services-items-3-includes-2",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Simple reports in Excel or Google Sheets",
+    "source": "services.items[3].includes[2]"
+  },
+  {
+    "id": "portfolio-items-0-title",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Customer Request Automation (n8n)",
+    "source": "portfolio.items[0].title"
+  },
+  {
+    "id": "portfolio-items-1-title",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "Support Quality Lab",
+    "source": "portfolio.items[1].title"
+  },
+  {
+    "id": "portfolio-items-2-title",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "Order Tracking Sheet",
+    "source": "portfolio.items[2].title"
+  },
+  {
+    "id": "portfolio-items-3-title",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "AI-Assisted Reply Drafting",
+    "source": "portfolio.items[3].title"
+  },
+  {
+    "id": "portfolio-items-4-title",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "AI shopping assistant readiness check",
+    "source": "portfolio.items[4].title"
+  },
+  {
+    "id": "portfolio-items-5-title",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "Data Cleanup Before/After",
+    "source": "portfolio.items[5].title"
+  },
+  {
+    "id": "portfolio-items-6-title",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "Order list cleanup",
+    "source": "portfolio.items[6].title"
+  },
+  {
+    "id": "portfolio-items-7-title",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "HubSpot Support Workflow",
+    "source": "portfolio.items[7].title"
+  },
+  {
+    "id": "portfolio-items-8-title",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "Jira Partner Support Desk",
+    "source": "portfolio.items[8].title"
+  },
+  {
+    "id": "portfolio-items-9-title",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "Customer Support Response Library",
+    "source": "portfolio.items[9].title"
+  },
+  {
+    "id": "portfolio-items-10-title",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "Order Reply Helper",
+    "source": "portfolio.items[10].title"
+  },
+  {
+    "id": "portfolio-items-0-label",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[0].label"
+  },
+  {
+    "id": "portfolio-items-1-label",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[1].label"
+  },
+  {
+    "id": "portfolio-items-2-label",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[2].label"
+  },
+  {
+    "id": "portfolio-items-3-label",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[3].label"
+  },
+  {
+    "id": "portfolio-items-4-label",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[4].label"
+  },
+  {
+    "id": "portfolio-items-5-label",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[5].label"
+  },
+  {
+    "id": "portfolio-items-6-label",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "Sample project (fictional data)",
+    "source": "portfolio.items[6].label"
+  },
+  {
+    "id": "portfolio-items-7-label",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[7].label"
+  },
+  {
+    "id": "portfolio-items-8-label",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[8].label"
+  },
+  {
+    "id": "portfolio-items-9-label",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[9].label"
+  },
+  {
+    "id": "portfolio-items-10-label",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "Sample project",
+    "source": "portfolio.items[10].label"
+  },
+  {
+    "id": "portfolio-items-1-short",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "A reporting pipeline for a support inbox: response times, SLA breaches and satisfaction, plus a rubric for rating AI-drafted replies.",
+    "source": "portfolio.items[1].short"
+  },
+  {
+    "id": "portfolio-items-2-short",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "A Google Sheets tracker showing each order's status, shipping date and follow-up notes.",
+    "source": "portfolio.items[2].short"
+  },
+  {
+    "id": "portfolio-items-3-short",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "How I use AI for first drafts of customer replies and check each one against store policy before it is sent.",
+    "source": "portfolio.items[3].short"
+  },
+  {
+    "id": "portfolio-items-4-short",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "A 10-question self-check for small online shops, with a score, the top 3 gaps and plain-language policy templates.",
+    "source": "portfolio.items[4].short"
+  },
+  {
+    "id": "portfolio-items-5-short",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "A messy customer export cleaned with reusable formulas, with every change logged and checked.",
+    "source": "portfolio.items[5].short"
+  },
+  {
+    "id": "portfolio-items-7-short",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "A practice HubSpot help desk for a fictional online shop: 8 tickets moved through a pipeline and tracked on a dashboard.",
+    "source": "portfolio.items[7].short"
+  },
+  {
+    "id": "portfolio-items-8-short",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "A practice Jira Service Management desk for fictional bank and payment partners, with SLA goals for first response and resolution.",
+    "source": "portfolio.items[8].short"
+  },
+  {
+    "id": "portfolio-items-9-short",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "A support playbook for a small online shop: 10 reply templates with response time targets and escalation rules.",
+    "source": "portfolio.items[9].short"
+  },
+  {
+    "id": "portfolio-items-10-short",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "A small browser tool that turns an order situation into a clear, polite customer reply.",
+    "source": "portfolio.items[10].short"
+  },
+  {
+    "id": "portfolio-items-0-text",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "A customer request form with automated follow-up. n8n creates an Asana task with priority and a due date, adds a follow-up reminder to Google Calendar and logs the request in Google Sheets. An hourly workflow marks the log as Done when the task is completed in Asana.",
+    "source": "portfolio.items[0].text"
+  },
+  {
+    "id": "portfolio-items-1-text",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "Built on simulated data: 400 tickets, business-hour measurement, 95% confidence intervals, and a plain note on what the numbers can and cannot show.",
+    "source": "portfolio.items[1].text"
+  },
+  {
+    "id": "portfolio-items-2-text",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "A Google Sheets tracker that shows each order's status, shipping date and follow-up notes at a glance.",
+    "source": "portfolio.items[2].text"
+  },
+  {
+    "id": "portfolio-items-3-text",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "How I use AI for first drafts of customer replies, and how I check every draft against store policy before it is sent. Four examples show the AI draft, the reviewed reply and what I changed and why.",
+    "source": "portfolio.items[3].text"
+  },
+  {
+    "id": "portfolio-items-4-text",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "A 10-question self-check for small online shops: can AI shopping assistants find clear shipping, returns, FAQ and product information? It gives a score and the top 3 gaps, with plain-language policy and FAQ templates and a before/after example on a fictional store. It runs in the browser and saves nothing.",
+    "source": "portfolio.items[4].text"
+  },
+  {
+    "id": "portfolio-items-5-text",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "A messy customer export cleaned with reusable formulas: duplicates found automatically, names split, dates, countries and amounts standardised, every change logged and every row checked against the final list.",
+    "source": "portfolio.items[5].text"
+  },
+  {
+    "id": "portfolio-items-6-text",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "A messy e-commerce order list cleaned with Python (pandas) and OpenRefine: 65 rows in, 61 out, 339 changes logged, and 27 unclear items flagged for human review instead of guessed.",
+    "source": "portfolio.items[6].text"
+  },
+  {
+    "id": "portfolio-items-7-text",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "A practice HubSpot help desk for a fictional online shop: 8 support tickets for delays, returns, refunds and damaged items, answered with reply snippets and moved through a ticket pipeline (New, Waiting on contact, Waiting on us, Closed), then tracked on a service dashboard by status, category and source. Test data and replies were loaded with Python through the HubSpot API.",
+    "source": "portfolio.items[7].text"
+  },
+  {
+    "id": "portfolio-items-8-text",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "A practice Jira Service Management desk for fictional bank and payment partners: incidents and service requests with urgency and impact, internal notes kept separate from partner-facing replies, and SLA goals for first response and resolution that pause while waiting for the customer. The screenshots show a breached SLA, a paused SLA and an SLA met.",
+    "source": "portfolio.items[8].text"
+  },
+  {
+    "id": "portfolio-items-9-text",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "A support playbook for a small online shop: 10 reply templates for order updates, delays, returns and complaints, with response time targets, escalation rules and store policy fields.",
+    "source": "portfolio.items[9].text"
+  },
+  {
+    "id": "portfolio-items-10-text",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "A small browser tool for common e-commerce support questions: order received, shipped, delayed, not received, wrong item and return. Pick the situation, fill in the order details and it writes a polite reply you can copy. The templates are written by me. It runs in your browser, uses no real customer data and saves nothing.",
+    "source": "portfolio.items[10].text"
+  },
+  {
+    "id": "portfolio-items-0-tools-0",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "n8n",
+    "source": "portfolio.items[0].tools[0]"
+  },
+  {
+    "id": "portfolio-items-0-tools-1",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Asana",
+    "source": "portfolio.items[0].tools[1]"
+  },
+  {
+    "id": "portfolio-items-0-tools-2",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Google Calendar",
+    "source": "portfolio.items[0].tools[2]"
+  },
+  {
+    "id": "portfolio-items-0-tools-3",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Google Sheets",
+    "source": "portfolio.items[0].tools[3]"
+  },
+  {
+    "id": "portfolio-items-1-tools-0",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "Python",
+    "source": "portfolio.items[1].tools[0]"
+  },
+  {
+    "id": "portfolio-items-1-tools-1",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "matplotlib",
+    "source": "portfolio.items[1].tools[1]"
+  },
+  {
+    "id": "portfolio-items-1-tools-2",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "CSV",
+    "source": "portfolio.items[1].tools[2]"
+  },
+  {
+    "id": "portfolio-items-2-tools-0",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "Google Sheets",
+    "source": "portfolio.items[2].tools[0]"
+  },
+  {
+    "id": "portfolio-items-3-tools-0",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "Google Docs",
+    "source": "portfolio.items[3].tools[0]"
+  },
+  {
+    "id": "portfolio-items-3-tools-1",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "AI assistant",
+    "source": "portfolio.items[3].tools[1]"
+  },
+  {
+    "id": "portfolio-items-4-tools-0",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "HTML",
+    "source": "portfolio.items[4].tools[0]"
+  },
+  {
+    "id": "portfolio-items-4-tools-1",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "CSS",
+    "source": "portfolio.items[4].tools[1]"
+  },
+  {
+    "id": "portfolio-items-4-tools-2",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "JavaScript",
+    "source": "portfolio.items[4].tools[2]"
+  },
+  {
+    "id": "portfolio-items-4-tools-3",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "Python",
+    "source": "portfolio.items[4].tools[3]"
+  },
+  {
+    "id": "portfolio-items-5-tools-0",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "Google Sheets",
+    "source": "portfolio.items[5].tools[0]"
+  },
+  {
+    "id": "portfolio-items-6-tools-0",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "Python",
+    "source": "portfolio.items[6].tools[0]"
+  },
+  {
+    "id": "portfolio-items-6-tools-1",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "pandas",
+    "source": "portfolio.items[6].tools[1]"
+  },
+  {
+    "id": "portfolio-items-6-tools-2",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "OpenRefine",
+    "source": "portfolio.items[6].tools[2]"
+  },
+  {
+    "id": "portfolio-items-7-tools-0",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "HubSpot",
+    "source": "portfolio.items[7].tools[0]"
+  },
+  {
+    "id": "portfolio-items-7-tools-1",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "Python",
+    "source": "portfolio.items[7].tools[1]"
+  },
+  {
+    "id": "portfolio-items-8-tools-0",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "Jira Service Management",
+    "source": "portfolio.items[8].tools[0]"
+  },
+  {
+    "id": "portfolio-items-9-tools-0",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "Google Docs",
+    "source": "portfolio.items[9].tools[0]"
+  },
+  {
+    "id": "portfolio-items-10-tools-0",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "HTML",
+    "source": "portfolio.items[10].tools[0]"
+  },
+  {
+    "id": "portfolio-items-10-tools-1",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "CSS",
+    "source": "portfolio.items[10].tools[1]"
+  },
+  {
+    "id": "portfolio-items-10-tools-2",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "JavaScript",
+    "source": "portfolio.items[10].tools[2]"
+  },
+  {
+    "id": "case-study-name",
+    "topic": "case_study",
+    "text": "Python workflow with a human approval step",
+    "source": "case_study.name"
+  },
+  {
+    "id": "case-study-summary",
+    "topic": "case_study",
+    "text": "A Python workflow I built with an AI coding assistant for my own job search: it collects new listings, scores them against my criteria, drafts a tailored email for each one and waits for my approval before anything is sent. The same pattern fits repetitive business tasks such as order follow-ups or payment reminders.",
+    "source": "case_study.summary"
+  },
+  {
+    "id": "case-study-steps-0",
+    "topic": "case_study",
+    "text": "Collects new items from several sources",
+    "source": "case_study.steps[0]"
+  },
+  {
+    "id": "case-study-steps-1",
+    "topic": "case_study",
+    "text": "Scores and filters them against set rules",
+    "source": "case_study.steps[1]"
+  },
+  {
+    "id": "case-study-steps-2",
+    "topic": "case_study",
+    "text": "Drafts a tailored email for each one and logs it in SQLite",
+    "source": "case_study.steps[2]"
+  },
+  {
+    "id": "case-study-steps-3",
+    "topic": "case_study",
+    "text": "Waits for my approval before anything is sent",
+    "source": "case_study.steps[3]"
+  },
+  {
+    "id": "case-study-highlights-0",
+    "topic": "case_study",
+    "text": "1,100+ automated tests (pytest)",
+    "source": "case_study.highlights[0]"
+  },
+  {
+    "id": "case-study-highlights-1",
+    "topic": "case_study",
+    "text": "Version-controlled with Git",
+    "source": "case_study.highlights[1]"
+  },
+  {
+    "id": "case-study-highlights-2",
+    "topic": "case_study",
+    "text": "No email is sent without my approval",
+    "source": "case_study.highlights[2]"
+  },
+  {
+    "id": "case-study-tech-0",
+    "topic": "case_study",
+    "text": "Python",
+    "source": "case_study.tech[0]"
+  },
+  {
+    "id": "case-study-tech-1",
+    "topic": "case_study",
+    "text": "SQLite",
+    "source": "case_study.tech[1]"
+  },
+  {
+    "id": "case-study-tech-2",
+    "topic": "case_study",
+    "text": "Git",
+    "source": "case_study.tech[2]"
+  },
+  {
+    "id": "case-study-tech-3",
+    "topic": "case_study",
+    "text": "pytest",
+    "source": "case_study.tech[3]"
+  },
+  {
+    "id": "experience-items-0",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Sales & After-Sales Support Consultant · Cagra Co LTD · Nov 2018 – Aug 2026",
+    "source": "experience.items[0]"
+  },
+  {
+    "id": "experience-items-0-summary",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Building materials and interior decoration supplies.",
+    "source": "experience.items[0].summary"
+  },
+  {
+    "id": "experience-items-0-stats-0",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "60% · Approximate growth in my international client base",
+    "source": "experience.items[0].stats[0]"
+  },
+  {
+    "id": "experience-items-0-stats-1",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "120% · Of internal sales targets reached, in multiple years",
+    "source": "experience.items[0].stats[1]"
+  },
+  {
+    "id": "experience-items-0-duties-0",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Customer questions by email, WhatsApp, phone and face to face, from local and international clients",
+    "source": "experience.items[0].duties[0]"
+  },
+  {
+    "id": "experience-items-0-duties-1",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Order tracking and shipping coordination until delivery",
+    "source": "experience.items[0].duties[1]"
+  },
+  {
+    "id": "experience-items-0-duties-2",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Complaints and returns",
+    "source": "experience.items[0].duties[2]"
+  },
+  {
+    "id": "experience-items-0-duties-3",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Quotes and proformas",
+    "source": "experience.items[0].duties[3]"
+  },
+  {
+    "id": "experience-items-0-duties-4",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Invoice and payment follow-up in Logo Tiger 3",
+    "source": "experience.items[0].duties[4]"
+  },
+  {
+    "id": "experience-items-0-duties-5",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Tables and reports in Excel and Google Sheets",
+    "source": "experience.items[0].duties[5]"
+  },
+  {
+    "id": "experience-items-0-duties-6",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Entry-level Logo training for new colleagues",
+    "source": "experience.items[0].duties[6]"
+  },
+  {
+    "id": "certifications-items-0",
+    "topic": "certifications: HubSpot Service Hub Software Certified",
+    "text": "HubSpot Service Hub Software Certified · HubSpot Academy · Nov 2026 · valid until Dec 2027",
+    "source": "certifications.items[0]"
+  },
+  {
+    "id": "certifications-items-1",
+    "topic": "certifications: Google Advanced Data Analytics Certificate",
+    "text": "Google Advanced Data Analytics Certificate · Google (Coursera) · May 2026",
+    "source": "certifications.items[1]"
+  },
+  {
+    "id": "certifications-items-2",
+    "topic": "certifications: ALX Virtual Assistant Programme – Certificate of Achievement",
+    "text": "ALX Virtual Assistant Programme – Certificate of Achievement · ALX · Nov 2025",
+    "source": "certifications.items[2]"
+  },
+  {
+    "id": "certifications-items-0-note",
+    "topic": "certifications: HubSpot Service Hub Software Certified",
+    "text": "Help desk, ticket pipelines, routing, SLAs and service reporting in HubSpot.",
+    "source": "certifications.items[0].note"
+  },
+  {
+    "id": "certifications-items-2-note",
+    "topic": "certifications: ALX Virtual Assistant Programme – Certificate of Achievement",
+    "text": "10-week programme in Virtual Assistance Skills in the Digital Age",
+    "source": "certifications.items[2].note"
+  },
+  {
+    "id": "tools-items-0",
+    "topic": "tools",
+    "text": "Logo Tiger 3",
+    "source": "tools.items[0]"
+  },
+  {
+    "id": "tools-items-1",
+    "topic": "tools",
+    "text": "HubSpot Service Hub (certified)",
+    "source": "tools.items[1]"
+  },
+  {
+    "id": "tools-items-2",
+    "topic": "tools",
+    "text": "Jira Service Management (practice)",
+    "source": "tools.items[2]"
+  },
+  {
+    "id": "tools-items-3",
+    "topic": "tools",
+    "text": "Microsoft Excel",
+    "source": "tools.items[3]"
+  },
+  {
+    "id": "tools-items-4",
+    "topic": "tools",
+    "text": "Google Sheets",
+    "source": "tools.items[4]"
+  },
+  {
+    "id": "tools-items-5",
+    "topic": "tools",
+    "text": "Google Docs",
+    "source": "tools.items[5]"
+  },
+  {
+    "id": "tools-items-6",
+    "topic": "tools",
+    "text": "Google Slides",
+    "source": "tools.items[6]"
+  },
+  {
+    "id": "tools-items-7",
+    "topic": "tools",
+    "text": "Google Drive",
+    "source": "tools.items[7]"
+  },
+  {
+    "id": "tools-items-8",
+    "topic": "tools",
+    "text": "Google Calendar",
+    "source": "tools.items[8]"
+  },
+  {
+    "id": "tools-items-9",
+    "topic": "tools",
+    "text": "Gmail",
+    "source": "tools.items[9]"
+  },
+  {
+    "id": "tools-items-10",
+    "topic": "tools",
+    "text": "Trello",
+    "source": "tools.items[10]"
+  },
+  {
+    "id": "tools-items-11",
+    "topic": "tools",
+    "text": "Asana",
+    "source": "tools.items[11]"
+  },
+  {
+    "id": "tools-items-12",
+    "topic": "tools",
+    "text": "Notion",
+    "source": "tools.items[12]"
+  },
+  {
+    "id": "tools-items-13",
+    "topic": "tools",
+    "text": "Slack",
+    "source": "tools.items[13]"
+  },
+  {
+    "id": "tools-items-14",
+    "topic": "tools",
+    "text": "Zoom",
+    "source": "tools.items[14]"
+  },
+  {
+    "id": "tools-items-15",
+    "topic": "tools",
+    "text": "Google Meet",
+    "source": "tools.items[15]"
+  },
+  {
+    "id": "tools-items-16",
+    "topic": "tools",
+    "text": "n8n",
+    "source": "tools.items[16]"
+  },
+  {
+    "id": "tools-items-17",
+    "topic": "tools",
+    "text": "Python",
+    "source": "tools.items[17]"
+  },
+  {
+    "id": "tools-items-18",
+    "topic": "tools",
+    "text": "VS Code",
+    "source": "tools.items[18]"
+  },
+  {
+    "id": "tools-items-19",
+    "topic": "tools",
+    "text": "SQLite",
+    "source": "tools.items[19]"
+  },
+  {
+    "id": "tools-items-20",
+    "topic": "tools",
+    "text": "Git & GitHub",
+    "source": "tools.items[20]"
+  },
+  {
+    "id": "tools-items-21",
+    "topic": "tools",
+    "text": "Claude & AI assistants",
+    "source": "tools.items[21]"
+  }
+]
