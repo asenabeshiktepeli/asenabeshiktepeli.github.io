@@ -85,14 +85,23 @@ test("privacy: one request (passages.json), no storage, no beacons, no innerHTML
   }
 });
 
-test("built page: noindex, nameless input, live results, not in the sitemap", () => {
+test("built page: nameless input, live results, no click events", () => {
   const html = fs.readFileSync(path.join(ROOT, "docs", "ask", "index.html"), "utf8");
-  assert.match(html, /<meta name="robots" content="noindex">/);
   const input = html.match(/<input[^>]*id="ask-input"[^>]*>/)[0];
   assert.ok(!/\sname=/.test(input), "the question field has no name, so it never reaches a URL");
   assert.match(html, /<label[^>]*for="ask-input"/);
   assert.match(html, /data-ask-results aria-live="polite"/);
   assert.ok(!/data-goatcounter-click/.test(html.slice(html.indexOf("<main"), html.indexOf("</main>"))), "no click events on the page");
+});
+
+test("/ask/ is public: in the sitemap, no noindex, linked once from the homepage footer", () => {
+  const html = fs.readFileSync(path.join(ROOT, "docs", "ask", "index.html"), "utf8");
+  assert.ok(!/<meta name="robots"[^>]*noindex/i.test(html), "no noindex on /ask/");
   const sitemap = fs.readFileSync(path.join(ROOT, "docs", "sitemap.xml"), "utf8");
-  assert.ok(!sitemap.includes("/ask/"));
+  assert.match(sitemap, /<loc>https:\/\/asenabeshiktepeli\.github\.io\/ask\/<\/loc>/);
+  const home = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
+  const links = home.match(/<a href="ask\/">[^<]*<\/a>/g) || [];
+  assert.equal(links.length, 1, "exactly one link to ask/ on the homepage");
+  const footer = home.slice(home.indexOf('<footer class="site-footer">'), home.indexOf("</footer>", home.indexOf('<footer class="site-footer">')));
+  assert.ok(footer.includes('<a href="ask/">Ask about Asena</a>'), "the link sits in the footer, with the text from content.yaml");
 });

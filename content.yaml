@@ -1021,9 +1021,9 @@ card:
   qr: "static/card/site-qr.png"
   qr_alt: "QR code linking to asenabeshiktepeli.github.io"
 
-# "Ask about Asena": a separate page at /ask/ (build.py PAGES, kept out of the sitemap; noindex).
+# "Ask about Asena": a separate page at /ask/ (build.py PAGES, in the sitemap).
 # Answers come only from docs/static/passages.json via static/ask.js: matching passages are shown word
-# for word, never written or summarised. Not in the menu and not linked from other pages.
+# for word, never written or summarised. Linked only from the homepage footer (footer.ask_link), not the menu.
 ask:
   meta_title: "Ask about Asena – verified facts only"
   meta_description: "Ask a question about Asena's work. Matching passages from this site are shown word for word. Nothing you type is saved or sent."
@@ -1055,6 +1055,9 @@ footer:
   ten_checks_link:  # homepage footer: plain link to the /ten-checks/ page, after "Digital card"; empty text hides it
     text: "10 checks before you trust an order export"
     url: "ten-checks/"
+  ask_link:  # homepage footer: plain link to the /ask/ page, after the 10 checks link; empty text hides it
+    text: "Ask about Asena"
+    url: "ask/"
 
 # Interface labels only (buttons, menus, small headings) – no information claims.
 ui:

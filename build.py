@@ -38,7 +38,7 @@ PAGES = [
     {"template": "cleanup-demo.html", "path": "cleanup-demo/", "content": "cleanup_demo"},  # in-browser data cleanup demo (synthetic data, not linked yet)
     {"template": "card.html", "path": "card/", "content": "card"},  # digital business card (not linked yet)
     {"template": "ten-checks.html", "path": "ten-checks/", "content": "ten_checks"},  # 10 checks before trusting an order export (not linked yet)
-    {"template": "ask.html", "path": "ask/", "content": "ask", "sitemap": False},  # answers only from passages.json; noindex, not linked
+    {"template": "ask.html", "path": "ask/", "content": "ask"},  # answers only from passages.json; linked from the homepage footer
 ]
 
 # Proper names inside sentences that browser translation should leave alone.
