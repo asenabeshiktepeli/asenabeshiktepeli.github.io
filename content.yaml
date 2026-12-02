@@ -336,6 +336,8 @@ portfolio:
       tools: ["HTML", "CSS", "JavaScript"]
       link: "static/demos/order-reply-helper.html"  # a page on this site: opens in the same tab
       link_label: "Try the reply helper"
+      image: "static/img/portfolio/order-reply-helper.webp"
+      image_alt: "Order Reply Helper sample: a shipped-order reply written for a fictional customer and store (sample project)"
       track: "sample-order-reply-helper"
       track_title: "Try the reply helper (Order Reply Helper)"
   feedback:  # one-line text link under the cards (services-extra style), opens url in a new tab; empty text hides it
