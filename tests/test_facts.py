@@ -20,8 +20,10 @@ CONTENT = ROOT / "content.yaml"
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"\+?\d[\d ()./-]{7,}\d")
-# Sections that may appear in facts.json; contact, meta, footer etc. never may.
+# Sections that may appear in facts.json; meta, footer etc. never may.
 ALLOWED_SECTIONS = {"hero", "about", "services", "portfolio", "case_study", "experience", "certifications", "tools"}
+# From the contact section only the languages list may appear (contact.languages or contact.languages[n]).
+CONTACT_ALLOWED = re.compile(r"contact\.languages(\[\d+\])?")
 
 _cache = {}
 
@@ -73,10 +75,14 @@ def test_every_source_path_exists_in_content_yaml():
         resolve(content, fact["source"])  # raises when the path is not in content.yaml
 
 
-def test_only_allow_listed_sections_contact_never():
-    sections = {fact["source"].split(".")[0].split("[")[0] for fact in load_facts()}
-    assert sections <= ALLOWED_SECTIONS, f"unexpected sections: {sorted(sections - ALLOWED_SECTIONS)}"
-    assert "contact" not in sections
+def test_only_allow_listed_sections_and_contact_languages_only():
+    for fact in load_facts():
+        source = fact["source"]
+        section = source.split(".")[0].split("[")[0]
+        if section == "contact":
+            assert CONTACT_ALLOWED.fullmatch(source), f"contact field other than languages in facts.json: {source}"
+        else:
+            assert section in ALLOWED_SECTIONS, f"unexpected section {section!r} in {fact['id']}"
 
 
 if __name__ == "__main__":
