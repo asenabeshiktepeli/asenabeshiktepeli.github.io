@@ -4,6 +4,7 @@
 # expect.passage: this passage id must be the FIRST passage shown.
 # expect.fallback: no passage may be shown ("I don't have that in my verified information.").
 # set: "dev" (25) or "holdout" (15; 5 of them traps). Holdout is for measuring only, never for tuning ask.js.
+# Also reported (a metric, never a failure): the average number of passages shown per answerable question.
 #
 # Answerable questions use only information that is in passages.json. Traps ask for things that are NOT
 # on the site (checked against passages.json when the set was written).
