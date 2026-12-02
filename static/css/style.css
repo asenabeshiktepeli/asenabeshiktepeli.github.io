@@ -4116,3 +4116,95 @@ html::before {
   .service-sample::before,
   .cert-verify::before { content: ""; position: absolute; inset: -9px -6px; }
 }
+
+/* ---------- Floating Ask button (templates/base.html; every page except /ask/) ----------
+   White on --accent (10.4:1). The white edge keeps it visible on dark pages such as /card/.
+   A 56px circle with the robot; next to it the label and note, shown from 600px up. */
+.ask-fab {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;  /* under the header, menu and sticky "Get in touch" (50) */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 20px 0 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(11, 18, 32, 0.28);
+  transition: box-shadow 0.2s ease;  /* the only motion; switched off with prefers-reduced-motion */
+}
+
+.ask-fab:hover {
+  box-shadow: 0 12px 32px rgba(11, 18, 32, 0.4);
+}
+
+/* Blue ring with a white halo: visible on light and on dark backgrounds (same as .sticky-contact) */
+.ask-fab:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff, 0 8px 24px rgba(11, 18, 32, 0.28);
+}
+
+.ask-fab-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;   /* + the 2px edge = a 56px circle */
+  height: 52px;
+  border-radius: 50%;
+}
+
+.ask-fab-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.ask-fab-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ask-fab-note {
+  font-size: 0.75rem;
+}
+
+/* Under 600px: the 56px robot circle only (the link keeps its aria-label) */
+@media (max-width: 599px) {
+  .ask-fab {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ask-fab-text {
+    display: none;
+  }
+}
+
+/* Homepage on phones: sit above the sticky "Get in touch" button while it is shown (44px + 12px gaps) */
+@media (max-width: 767px) {
+  .sticky-contact:not([hidden]) ~ .ask-fab {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Room at the end of each page, so the button never covers the last line of the footer (or the card) */
+body:has(.ask-fab) :is(.site-footer, .not-found-footer, .bcard-page)::after {
+  content: "";
+  display: block;
+  height: 72px;
+}
+
+@media print {
+  .ask-fab,
+  body:has(.ask-fab) :is(.site-footer, .not-found-footer, .bcard-page)::after {
+    display: none !important;
+  }
+}
