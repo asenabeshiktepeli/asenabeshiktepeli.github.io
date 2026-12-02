@@ -1,0 +1,346 @@
+[
+  {
+    "id": "hero",
+    "title": "hero",
+    "topic": "hero",
+    "text": "Asena Beshiktepeli. E-commerce Virtual Assistant & Customer Support. I turn messy order exports into a clean sheet and a one-page summary, and flag what needs your decision. Nearly 8 years in customer-facing sales and support. HubSpot Service Hub certified. Google Advanced Data Analytics certified. ALX Virtual Assistant certified. Turkish & English.",
+    "fact_ids": [
+      "hero-name",
+      "hero-title",
+      "hero-value-proposition",
+      "hero-trust-0",
+      "hero-trust-1",
+      "hero-trust-2",
+      "hero-trust-3",
+      "hero-trust-4"
+    ]
+  },
+  {
+    "id": "about",
+    "title": "about",
+    "topic": "about",
+    "text": "I spent nearly 8 years on the customer side of a building materials and interior decoration business in Kyrenia, Cyprus: answering customers, preparing quotes, tracking orders until delivery and following up on payments. Now I bring that experience to e-commerce businesses remotely, handling customer messages, order follow-ups and clean data, so you can focus on growing your business. I also build small automations with n8n and Python to take repetitive work off your list. I use AI for first drafts and cleanup scripts, and I check every output myself. Anything unclear is flagged for a person to decide, never guessed. I'm open to a full-time remote role, and I also take on two small fixed-price setups for online shops.",
+    "fact_ids": [
+      "about-text-0",
+      "about-text-1",
+      "about-text-2"
+    ]
+  },
+  {
+    "id": "services-items-0",
+    "title": "Customer Support",
+    "topic": "services: Customer Support",
+    "text": "Customer Support. Clear, friendly replies to customer emails and messages, including complaints and returns. Replies to email, chat and marketplace messages in your tone. Complaints and returns handled with clear next steps. Refunds and special cases escalated to you. AI-assisted first drafts, always reviewed before sending.",
+    "fact_ids": [
+      "services-items-0-title",
+      "services-items-0-text",
+      "services-items-0-includes-0",
+      "services-items-0-includes-1",
+      "services-items-0-includes-2",
+      "services-items-0-includes-3"
+    ]
+  },
+  {
+    "id": "services-items-1",
+    "title": "Order & Shipping Tracking",
+    "topic": "services: Order & Shipping Tracking",
+    "text": "Order & Shipping Tracking. Keeping every order visible from purchase to delivery, and following up on delays. Daily order status check and follow-up list. Customers told about delays before they ask. Carrier follow-up on stalled parcels.",
+    "fact_ids": [
+      "services-items-1-title",
+      "services-items-1-text",
+      "services-items-1-includes-0",
+      "services-items-1-includes-1",
+      "services-items-1-includes-2"
+    ]
+  },
+  {
+    "id": "services-items-2",
+    "title": "Quotes & Invoices",
+    "topic": "services: Quotes & Invoices",
+    "text": "Quotes & Invoices. Preparing quotes and proformas, tracking invoices and following up on payments. Quotes and proformas prepared from your price list. Invoices tracked until they are paid. Polite, timely payment reminders.",
+    "fact_ids": [
+      "services-items-2-title",
+      "services-items-2-text",
+      "services-items-2-includes-0",
+      "services-items-2-includes-1",
+      "services-items-2-includes-2"
+    ]
+  },
+  {
+    "id": "services-items-3",
+    "title": "Data Entry & Spreadsheet Reports",
+    "topic": "services: Data Entry & Spreadsheet Reports",
+    "text": "Data Entry & Spreadsheet Reports. Clean, organised spreadsheets and simple reports in Excel and Google Sheets. Product, order and customer data entry. Duplicates and inconsistent formats cleaned up. Simple reports in Excel or Google Sheets.",
+    "fact_ids": [
+      "services-items-3-title",
+      "services-items-3-text",
+      "services-items-3-includes-0",
+      "services-items-3-includes-1",
+      "services-items-3-includes-2"
+    ]
+  },
+  {
+    "id": "portfolio-items-0",
+    "title": "Customer Request Automation (n8n)",
+    "topic": "portfolio: Customer Request Automation (n8n) · Sample project",
+    "text": "Customer Request Automation (n8n). Sample project. A customer request form with automated follow-up. n8n creates an Asana task with priority and a due date, adds a follow-up reminder to Google Calendar and logs the request in Google Sheets. An hourly workflow marks the log as Done when the task is completed in Asana. Tools: n8n, Asana, Google Calendar, Google Sheets.",
+    "fact_ids": [
+      "portfolio-items-0-title",
+      "portfolio-items-0-label",
+      "portfolio-items-0-text",
+      "portfolio-items-0-tools-0",
+      "portfolio-items-0-tools-1",
+      "portfolio-items-0-tools-2",
+      "portfolio-items-0-tools-3"
+    ]
+  },
+  {
+    "id": "portfolio-items-1",
+    "title": "Support Quality Lab",
+    "topic": "portfolio: Support Quality Lab · Sample project",
+    "text": "Support Quality Lab. Sample project. A reporting pipeline for a support inbox: response times, SLA breaches and satisfaction, plus a rubric for rating AI-drafted replies. Built on simulated data: 400 tickets, business-hour measurement, 95% confidence intervals, and a plain note on what the numbers can and cannot show. Tools: Python, matplotlib, CSV.",
+    "fact_ids": [
+      "portfolio-items-1-title",
+      "portfolio-items-1-label",
+      "portfolio-items-1-short",
+      "portfolio-items-1-text",
+      "portfolio-items-1-tools-0",
+      "portfolio-items-1-tools-1",
+      "portfolio-items-1-tools-2"
+    ]
+  },
+  {
+    "id": "portfolio-items-2",
+    "title": "Order Tracking Sheet",
+    "topic": "portfolio: Order Tracking Sheet · Sample project",
+    "text": "Order Tracking Sheet. Sample project. A Google Sheets tracker showing each order's status, shipping date and follow-up notes. A Google Sheets tracker that shows each order's status, shipping date and follow-up notes at a glance. Tools: Google Sheets.",
+    "fact_ids": [
+      "portfolio-items-2-title",
+      "portfolio-items-2-label",
+      "portfolio-items-2-short",
+      "portfolio-items-2-text",
+      "portfolio-items-2-tools-0"
+    ]
+  },
+  {
+    "id": "portfolio-items-3",
+    "title": "AI-Assisted Reply Drafting",
+    "topic": "portfolio: AI-Assisted Reply Drafting · Sample project",
+    "text": "AI-Assisted Reply Drafting. Sample project. How I use AI for first drafts of customer replies and check each one against store policy before it is sent. How I use AI for first drafts of customer replies, and how I check every draft against store policy before it is sent. Four examples show the AI draft, the reviewed reply and what I changed and why. Tools: Google Docs, AI assistant.",
+    "fact_ids": [
+      "portfolio-items-3-title",
+      "portfolio-items-3-label",
+      "portfolio-items-3-short",
+      "portfolio-items-3-text",
+      "portfolio-items-3-tools-0",
+      "portfolio-items-3-tools-1"
+    ]
+  },
+  {
+    "id": "portfolio-items-4",
+    "title": "AI shopping assistant readiness check",
+    "topic": "portfolio: AI shopping assistant readiness check · Sample project",
+    "text": "AI shopping assistant readiness check. Sample project. A 10-question self-check for small online shops, with a score, the top 3 gaps and plain-language policy templates. A 10-question self-check for small online shops: can AI shopping assistants find clear shipping, returns, FAQ and product information? It gives a score and the top 3 gaps, with plain-language policy and FAQ templates and a before/after example on a fictional store. It runs in the browser and saves nothing. Tools: HTML, CSS, JavaScript, Python.",
+    "fact_ids": [
+      "portfolio-items-4-title",
+      "portfolio-items-4-label",
+      "portfolio-items-4-short",
+      "portfolio-items-4-text",
+      "portfolio-items-4-tools-0",
+      "portfolio-items-4-tools-1",
+      "portfolio-items-4-tools-2",
+      "portfolio-items-4-tools-3"
+    ]
+  },
+  {
+    "id": "portfolio-items-5",
+    "title": "Data Cleanup Before/After",
+    "topic": "portfolio: Data Cleanup Before/After · Sample project",
+    "text": "Data Cleanup Before/After. Sample project. A messy customer export cleaned with reusable formulas, with every change logged and checked. A messy customer export cleaned with reusable formulas: duplicates found automatically, names split, dates, countries and amounts standardised, every change logged and every row checked against the final list. Tools: Google Sheets.",
+    "fact_ids": [
+      "portfolio-items-5-title",
+      "portfolio-items-5-label",
+      "portfolio-items-5-short",
+      "portfolio-items-5-text",
+      "portfolio-items-5-tools-0"
+    ]
+  },
+  {
+    "id": "portfolio-items-6",
+    "title": "Order list cleanup",
+    "topic": "portfolio: Order list cleanup · Sample project (fictional data)",
+    "text": "Order list cleanup. Sample project (fictional data). A messy e-commerce order list cleaned with Python (pandas) and OpenRefine: 65 rows in, 61 out, 339 changes logged, and 27 unclear items flagged for human review instead of guessed. Tools: Python, pandas, OpenRefine.",
+    "fact_ids": [
+      "portfolio-items-6-title",
+      "portfolio-items-6-label",
+      "portfolio-items-6-text",
+      "portfolio-items-6-tools-0",
+      "portfolio-items-6-tools-1",
+      "portfolio-items-6-tools-2"
+    ]
+  },
+  {
+    "id": "portfolio-items-7",
+    "title": "HubSpot Support Workflow",
+    "topic": "portfolio: HubSpot Support Workflow · Sample project",
+    "text": "HubSpot Support Workflow. Sample project. A practice HubSpot help desk for a fictional online shop: 8 tickets moved through a pipeline and tracked on a dashboard. A practice HubSpot help desk for a fictional online shop: 8 support tickets for delays, returns, refunds and damaged items, answered with reply snippets and moved through a ticket pipeline (New, Waiting on contact, Waiting on us, Closed), then tracked on a service dashboard by status, category and source. Test data and replies were loaded with Python through the HubSpot API. Tools: HubSpot, Python.",
+    "fact_ids": [
+      "portfolio-items-7-title",
+      "portfolio-items-7-label",
+      "portfolio-items-7-short",
+      "portfolio-items-7-text",
+      "portfolio-items-7-tools-0",
+      "portfolio-items-7-tools-1"
+    ]
+  },
+  {
+    "id": "portfolio-items-8",
+    "title": "Jira Partner Support Desk",
+    "topic": "portfolio: Jira Partner Support Desk · Sample project",
+    "text": "Jira Partner Support Desk. Sample project. A practice Jira Service Management desk for fictional bank and payment partners, with SLA goals for first response and resolution. A practice Jira Service Management desk for fictional bank and payment partners: incidents and service requests with urgency and impact, internal notes kept separate from partner-facing replies, and SLA goals for first response and resolution that pause while waiting for the customer. The screenshots show a breached SLA, a paused SLA and an SLA met. Tools: Jira Service Management.",
+    "fact_ids": [
+      "portfolio-items-8-title",
+      "portfolio-items-8-label",
+      "portfolio-items-8-short",
+      "portfolio-items-8-text",
+      "portfolio-items-8-tools-0"
+    ]
+  },
+  {
+    "id": "portfolio-items-9",
+    "title": "Customer Support Response Library",
+    "topic": "portfolio: Customer Support Response Library · Sample project",
+    "text": "Customer Support Response Library. Sample project. A support playbook for a small online shop: 10 reply templates with response time targets and escalation rules. A support playbook for a small online shop: 10 reply templates for order updates, delays, returns and complaints, with response time targets, escalation rules and store policy fields. Tools: Google Docs.",
+    "fact_ids": [
+      "portfolio-items-9-title",
+      "portfolio-items-9-label",
+      "portfolio-items-9-short",
+      "portfolio-items-9-text",
+      "portfolio-items-9-tools-0"
+    ]
+  },
+  {
+    "id": "portfolio-items-10",
+    "title": "Order Reply Helper",
+    "topic": "portfolio: Order Reply Helper · Sample project",
+    "text": "Order Reply Helper. Sample project. A small browser tool that turns an order situation into a clear, polite customer reply. A small browser tool for common e-commerce support questions: order received, shipped, delayed, not received, wrong item and return. Pick the situation, fill in the order details and it writes a polite reply you can copy. The templates are written by me. It runs in your browser, uses no real customer data and saves nothing. Tools: HTML, CSS, JavaScript.",
+    "fact_ids": [
+      "portfolio-items-10-title",
+      "portfolio-items-10-label",
+      "portfolio-items-10-short",
+      "portfolio-items-10-text",
+      "portfolio-items-10-tools-0",
+      "portfolio-items-10-tools-1",
+      "portfolio-items-10-tools-2"
+    ]
+  },
+  {
+    "id": "case-study",
+    "title": "case_study",
+    "topic": "case_study",
+    "text": "Python workflow with a human approval step. A Python workflow I built with an AI coding assistant for my own job search: it collects new listings, scores them against my criteria, drafts a tailored email for each one and waits for my approval before anything is sent. The same pattern fits repetitive business tasks such as order follow-ups or payment reminders. Collects new items from several sources. Scores and filters them against set rules. Drafts a tailored email for each one and logs it in SQLite. Waits for my approval before anything is sent. 1,100+ automated tests (pytest). Version-controlled with Git. No email is sent without my approval. Tools: Python, SQLite, Git, pytest.",
+    "fact_ids": [
+      "case-study-name",
+      "case-study-summary",
+      "case-study-steps-0",
+      "case-study-steps-1",
+      "case-study-steps-2",
+      "case-study-steps-3",
+      "case-study-highlights-0",
+      "case-study-highlights-1",
+      "case-study-highlights-2",
+      "case-study-tech-0",
+      "case-study-tech-1",
+      "case-study-tech-2",
+      "case-study-tech-3"
+    ]
+  },
+  {
+    "id": "experience-items-0",
+    "title": "Sales & After-Sales Support Consultant · Cagra Co LTD · Nov 2018 – Aug 2026",
+    "topic": "experience: Sales & After-Sales Support Consultant",
+    "text": "Sales & After-Sales Support Consultant · Cagra Co LTD · Nov 2018 – Aug 2026. Building materials and interior decoration supplies. 60% · Approximate growth in my international client base. 120% · Of internal sales targets reached, in multiple years. Customer questions by email, WhatsApp, phone and face to face, from local and international clients. Order tracking and shipping coordination until delivery. Complaints and returns. Quotes and proformas. Invoice and payment follow-up in Logo Tiger 3. Tables and reports in Excel and Google Sheets. Entry-level Logo training for new colleagues.",
+    "fact_ids": [
+      "experience-items-0",
+      "experience-items-0-summary",
+      "experience-items-0-stats-0",
+      "experience-items-0-stats-1",
+      "experience-items-0-duties-0",
+      "experience-items-0-duties-1",
+      "experience-items-0-duties-2",
+      "experience-items-0-duties-3",
+      "experience-items-0-duties-4",
+      "experience-items-0-duties-5",
+      "experience-items-0-duties-6"
+    ]
+  },
+  {
+    "id": "certifications-items-0",
+    "title": "HubSpot Service Hub Software Certified · HubSpot Academy · Nov 2026 · valid until Dec 2027",
+    "topic": "certifications: HubSpot Service Hub Software Certified",
+    "text": "HubSpot Service Hub Software Certified · HubSpot Academy · Nov 2026 · valid until Dec 2027. Help desk, ticket pipelines, routing, SLAs and service reporting in HubSpot.",
+    "fact_ids": [
+      "certifications-items-0",
+      "certifications-items-0-note"
+    ]
+  },
+  {
+    "id": "certifications-items-1",
+    "title": "Google Advanced Data Analytics Certificate · Google (Coursera) · May 2026",
+    "topic": "certifications: Google Advanced Data Analytics Certificate",
+    "text": "Google Advanced Data Analytics Certificate · Google (Coursera) · May 2026.",
+    "fact_ids": [
+      "certifications-items-1"
+    ]
+  },
+  {
+    "id": "certifications-items-2",
+    "title": "ALX Virtual Assistant Programme – Certificate of Achievement · ALX · Nov 2025",
+    "topic": "certifications: ALX Virtual Assistant Programme – Certificate of Achievement",
+    "text": "ALX Virtual Assistant Programme – Certificate of Achievement · ALX · Nov 2025. 10-week programme in Virtual Assistance Skills in the Digital Age.",
+    "fact_ids": [
+      "certifications-items-2",
+      "certifications-items-2-note"
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "tools",
+    "topic": "tools",
+    "text": "Tools: Logo Tiger 3, HubSpot Service Hub (certified), Jira Service Management (practice), Microsoft Excel, Google Sheets, Google Docs, Google Slides, Google Drive, Google Calendar, Gmail, Trello, Asana, Notion, Slack, Zoom, Google Meet, n8n, Python, VS Code, SQLite, Git & GitHub, Claude & AI assistants.",
+    "fact_ids": [
+      "tools-items-0",
+      "tools-items-1",
+      "tools-items-2",
+      "tools-items-3",
+      "tools-items-4",
+      "tools-items-5",
+      "tools-items-6",
+      "tools-items-7",
+      "tools-items-8",
+      "tools-items-9",
+      "tools-items-10",
+      "tools-items-11",
+      "tools-items-12",
+      "tools-items-13",
+      "tools-items-14",
+      "tools-items-15",
+      "tools-items-16",
+      "tools-items-17",
+      "tools-items-18",
+      "tools-items-19",
+      "tools-items-20",
+      "tools-items-21"
+    ]
+  },
+  {
+    "id": "contact-languages",
+    "title": "languages",
+    "topic": "languages",
+    "text": "Turkish – Native. English – B2 (Upper-intermediate).",
+    "fact_ids": [
+      "contact-languages-0",
+      "contact-languages-1"
+    ]
+  }
+]

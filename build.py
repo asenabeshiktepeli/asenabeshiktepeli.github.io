@@ -1,6 +1,7 @@
 """Build the site: content.yaml + templates/ -> docs/index.html, docs/404.html and the
 pages in PAGES (docs/<path>index.html), static/ -> docs/static/, plus docs/robots.txt,
-docs/sitemap.xml and docs/static/facts.json (allow-listed content.yaml fields only).
+docs/sitemap.xml, docs/static/facts.json (allow-listed content.yaml fields only) and
+docs/static/passages.json (the same facts grouped for search).
 
 Run: .\\.venv\\Scripts\\python.exe build.py
 """
@@ -331,6 +332,55 @@ def build_facts(content):
     return facts
 
 
+# docs/static/passages.json: the facts grouped into larger passages for search. Built ONLY from the
+# build_facts() output (never from content.yaml), so FACTS_ALLOW_LIST stays the single gate.
+# One passage per list item of these sections; every other section becomes one passage of its own.
+PASSAGE_ITEM = re.compile(r"^(portfolio|services|experience|certifications)\.items\[\d+\]")
+# Facts from these lists are tool names: collected into one "Tools: a, b, c." line per passage.
+PASSAGE_TOOL = re.compile(r"(^portfolio\.items\[\d+\]\.tools|^tools\.items|^case_study\.tech)\[\d+\]$")
+
+
+def build_passages(facts):
+    """List of {id, title, topic, text, fact_ids}: facts grouped by their main item, in first-seen order."""
+    groups = {}
+    for fact in facts:
+        item = PASSAGE_ITEM.match(fact["source"])
+        section = fact["source"].split(".")[0].split("[")[0]
+        key = item.group(0) if item else ("contact.languages" if section == "contact" else section)
+        groups.setdefault(key, []).append(fact)
+
+    passages = []
+    for key, group in groups.items():
+        section = key.split(".")[0]
+        if PASSAGE_ITEM.match(key):
+            title_fact = next((f for f in group if f["source"] == key + ".title"), group[0])
+            title, topic = title_fact["text"], group[0]["topic"]
+        else:
+            topic = "languages" if key == "contact.languages" else section
+            title = topic
+        sentences, tools = [], []
+        for fact in group:
+            target = tools if PASSAGE_TOOL.search(fact["source"]) else sentences
+            if fact["text"] not in target:  # the same text twice is written once
+                target.append(fact["text"])
+        lines = [s if s.endswith((".", "!", "?")) else s + "." for s in sentences]
+        if tools:
+            lines.append("Tools: " + ", ".join(tools) + ".")
+        text = " ".join(lines)
+        if section == "portfolio" and "Sample project" not in text:
+            raise SystemExit(f"passages.json: {key} has no 'Sample project' label in its facts")
+        if FACTS_BLOCKED.search(text):
+            raise SystemExit(f"passages.json: {key} looks like contact data or a link")
+        passages.append({
+            "id": re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-"),
+            "title": title,
+            "topic": topic,
+            "text": text,
+            "fact_ids": [fact["id"] for fact in group],
+        })
+    return passages
+
+
 def last_content_change():
     """Newest modification date of content.yaml, templates/ and static/.
 
@@ -427,6 +477,7 @@ def main():
     # Public facts (allow-listed content.yaml fields only), written after the copy above replaced docs/static/.
     facts = build_facts(content)
     (out_static / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_static / "passages.json").write_text(json.dumps(build_passages(facts), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # n8n sample workflows (JSON + README), served from the site itself.
     if N8N_FILES.is_dir():
