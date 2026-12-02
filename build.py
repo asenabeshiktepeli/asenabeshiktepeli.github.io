@@ -1,6 +1,6 @@
 """Build the site: content.yaml + templates/ -> docs/index.html, docs/404.html and the
-pages in PAGES (docs/<path>index.html), static/ -> docs/static/, plus docs/robots.txt
-and docs/sitemap.xml.
+pages in PAGES (docs/<path>index.html), static/ -> docs/static/, plus docs/robots.txt,
+docs/sitemap.xml and docs/static/facts.json (allow-listed content.yaml fields only).
 
 Run: .\\.venv\\Scripts\\python.exe build.py
 """
@@ -243,6 +243,92 @@ def service_jsonld(content):
     return Markup(data.replace("</", "<\\/"))
 
 
+# docs/static/facts.json: public facts about the work, built ONLY from the content.yaml paths listed here.
+# Path syntax: "a.b" walks into a mapping, "[]" walks every item of a list. With a tuple of field names,
+# those fields of each item are joined into one line ("role · company · dates").
+# Nothing else ever leaves content.yaml: the whole contact section (email, booking link, profiles,
+# location, languages), meta, nav, footer, ui, FAQ, page texts, links, images and tracking ids stay out.
+FACTS_ALLOW_LIST = (
+    ("hero.name", None),
+    ("hero.title", None),
+    ("hero.value_proposition", None),
+    ("hero.trust[]", None),
+    ("about.text[]", None),
+    ("services.items[].title", None),
+    ("services.items[].text", None),
+    ("services.items[].includes[]", None),
+    ("portfolio.items[].title", None),
+    ("portfolio.items[].label", None),
+    ("portfolio.items[].short", None),
+    ("portfolio.items[].text", None),
+    ("portfolio.items[].tools[]", None),
+    ("case_study.name", None),
+    ("case_study.summary", None),
+    ("case_study.steps[]", None),
+    ("case_study.highlights[]", None),
+    ("case_study.tech[]", None),
+    ("experience.items[]", ("role", "company", "dates")),
+    ("experience.items[].summary", None),
+    ("experience.items[].stats[]", ("value", "label")),
+    ("experience.items[].duties[]", None),
+    ("certifications.items[]", ("name", "issuer", "date")),
+    ("certifications.items[].note", None),
+    ("tools.items[]", None),
+)
+# Last line of defence: an allow-listed text that looks like an email, a phone number or a link stops the build.
+FACTS_BLOCKED = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d ()./-]{7,}\d|https?://|mailto:|tel:", re.I)
+
+
+def _walk_facts(node, parts, path="", item=None):
+    """Yield (content.yaml path, value, outermost list item) for one allow-list pattern."""
+    if not parts:
+        yield path, node, item
+        return
+    key = parts[0].removesuffix("[]")
+    if not isinstance(node, dict) or key not in node:
+        return
+    child, path = node[key], f"{path}.{key}" if path else key
+    if parts[0].endswith("[]"):
+        for i, entry in enumerate(child if isinstance(child, list) else []):
+            yield from _walk_facts(entry, parts[1:], f"{path}[{i}]", item if item is not None else entry)
+    else:
+        yield from _walk_facts(child, parts[1:], path, item)
+
+
+def _fact_topic(section, item):
+    """'portfolio: Order list cleanup · Sample project (fictional data)', or just the section name."""
+    if not isinstance(item, dict):
+        return section
+    name = item.get("title") or item.get("name") or item.get("role")
+    topic = f"{section}: {name}" if name else section
+    return f"{topic} · {item['label']}" if item.get("label") else topic
+
+
+def build_facts(content):
+    """List of {id, topic, text, source} from the allow-listed content.yaml paths, in list order."""
+    facts = []
+    for pattern, fields in FACTS_ALLOW_LIST:
+        for path, value, item in _walk_facts(content, pattern.split(".")):
+            if fields:
+                values = value if isinstance(value, dict) else {}
+                text = " · ".join(str(values[f]).strip() for f in fields if values.get(f))
+            elif isinstance(value, (str, int, float)) and not isinstance(value, bool):
+                text = str(value).strip()
+            else:
+                text = ""
+            if not text:
+                continue
+            if FACTS_BLOCKED.search(text):
+                raise SystemExit(f"facts.json: {path} looks like contact data or a link: {text!r}")
+            facts.append({
+                "id": re.sub(r"[^a-z0-9]+", "-", path.lower()).strip("-"),
+                "topic": _fact_topic(path.split(".")[0].split("[")[0], item),
+                "text": text,
+                "source": path,
+            })
+    return facts
+
+
 def last_content_change():
     """Newest modification date of content.yaml, templates/ and static/.
 
@@ -335,6 +421,10 @@ def main():
     if out_static.exists():
         shutil.rmtree(out_static)
     shutil.copytree(STATIC, out_static)
+
+    # Public facts (allow-listed content.yaml fields only), written after the copy above replaced docs/static/.
+    facts = build_facts(content)
+    (out_static / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # n8n sample workflows (JSON + README), served from the site itself.
     if N8N_FILES.is_dir():
