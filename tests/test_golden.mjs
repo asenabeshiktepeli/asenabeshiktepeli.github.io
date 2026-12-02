@@ -3,6 +3,9 @@
 //
 // Every question always runs. Answerable misses are only reported; the exit code is 1 when ANY trap
 // question gets an answer (a false positive), or when the golden file cannot be read at all.
+// Optional floors (used by CI):  node tests/test_golden.mjs --min-dev 24 --min-holdout 15
+// = the minimum number of CORRECT questions per set; fewer than that also gives exit code 1.
+// Without these options the behaviour is unchanged.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,6 +17,19 @@ const ask = require(join(ROOT, "docs", "static", "ask.js"));
 const passages = JSON.parse(readFileSync(join(ROOT, "docs", "static", "passages.json"), "utf8"));
 const index = ask.buildIndex(passages);
 const passageIds = new Set(passages.map((p) => p.id));
+
+// "--min-dev 24" -> 24; missing option -> null (no floor). A bad value stops the run with exit code 1.
+function readFloor(name) {
+  const at = process.argv.indexOf(name);
+  if (at === -1) return null;
+  const value = Number(process.argv[at + 1]);
+  if (!Number.isInteger(value) || value < 0) {
+    console.error(`${name} needs a whole number of correct questions, got ${JSON.stringify(process.argv[at + 1])}`);
+    process.exit(1);
+  }
+  return value;
+}
+const floors = { dev: readFloor("--min-dev"), holdout: readFloor("--min-holdout") };
 
 // eval/golden_qa.yaml: one "- {json}" line per question; comments and blank lines are skipped.
 function loadGolden(file) {
@@ -85,5 +101,11 @@ const avgShown = (set) => {
 };
 console.log(`\nAverage passages shown per answerable question: all ${avgShown()} | dev ${avgShown("dev")} | holdout ${avgShown("holdout")}`);
 console.log(`Traps answered by mistake: ${falsePositives.length}/${traps.length}${falsePositives.length ? " -> " + falsePositives.map((x) => x.q.id).join(", ") : ""}`);
+const correct = (set) => results.filter((x) => x.q.set === set && x.ok).length;
+const belowFloor = Object.entries(floors).filter(([set, min]) => min !== null && correct(set) < min);
+if (floors.dev !== null || floors.holdout !== null) {
+  console.log("Minimum correct: " + Object.entries(floors).filter(([, min]) => min !== null)
+    .map(([set, min]) => `${set} ${correct(set)} correct, minimum ${min}: ${correct(set) < min ? "BELOW" : "ok"}`).join(" | "));
+}
 console.log(`Accuracy: ${pct("dev")} | ${pct("holdout")}`);
-process.exitCode = falsePositives.length ? 1 : 0;
+process.exitCode = falsePositives.length || belowFloor.length ? 1 : 0;

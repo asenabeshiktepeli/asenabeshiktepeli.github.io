@@ -1,0 +1,51 @@
+# Tests only: builds the site inside the runner and runs the Python and node tests.
+# No deploy and no commits (the docs/ built here is thrown away with the runner), no secrets,
+# read-only token. Only official GitHub actions (actions/*).
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false  # the token is not kept in the checkout: nothing here pushes
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip  # keyed on requirements.txt
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install Python packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Build the site
+        run: python build.py
+
+      - name: Facts tests
+        run: python tests/test_facts.py
+
+      - name: Passages tests
+        run: python tests/test_passages.py
+
+      - name: Ask page tests
+        run: node --test tests/test_ask.js
+
+      # Exit code 1 when any trap question gets an answer, or when fewer questions are correct than
+      # the floors: dev 24/25 (q02 is a known miss) and holdout 15/15.
+      - name: Golden questions
+        run: node tests/test_golden.mjs --min-dev 24 --min-holdout 15
