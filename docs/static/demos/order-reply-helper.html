@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Reply Helper – Sample project</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1f2937;line-height:1.5}
+  h1{font-size:1.5rem;margin-bottom:4px}
+  .tag{display:inline-block;background:#fef3c7;color:#92400e;padding:2px 10px;border-radius:12px;font-size:.8rem;font-weight:600}
+  .note{color:#6b7280;font-size:.9rem}
+  label{display:block;font-weight:600;margin-top:14px;font-size:.9rem}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #d1d5db;border-radius:6px;font:inherit}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.row{grid-template-columns:1fr}}
+  textarea{min-height:240px;margin-top:6px}
+  button{margin-top:12px;padding:10px 18px;border:0;border-radius:6px;background:#2563eb;color:#fff;font:inherit;cursor:pointer}
+  button:hover{background:#1d4ed8}
+</style>
+</head>
+<body>
+<p><a href="../../index.html">&larr; Back to homepage</a></p>
+<h1>Order Reply Helper</h1>
+<span class="tag">Sample project</span>
+<p class="note">A small demo of how I write clear, polite replies to common e-commerce support questions. It runs in your browser only. Nothing is sent or stored, and it uses no real customer data. Templates are written by me.</p>
+
+<label for="scenario">Situation</label>
+<select id="scenario">
+  <option value="confirmed">Order received</option>
+  <option value="shipped">Order shipped (with tracking)</option>
+  <option value="delayed">Delivery delayed</option>
+  <option value="notreceived">Marked delivered, customer has not received it</option>
+  <option value="wrongitem">Wrong or damaged item</option>
+  <option value="return">Return request</option>
+</select>
+
+<div class="row">
+  <div><label for="customer">Customer name</label><input id="customer" placeholder="e.g. Sarah"></div>
+  <div><label for="order">Order number</label><input id="order" placeholder="e.g. #1042"></div>
+  <div><label for="tracking">Tracking number or link</label><input id="tracking" placeholder="optional"></div>
+  <div><label for="date">Expected delivery date</label><input id="date" placeholder="e.g. 12 December"></div>
+  <div><label for="store">Store name</label><input id="store" placeholder="e.g. Sample Store"></div>
+  <div><label for="agent">Your name</label><input id="agent" placeholder="e.g. Asena"></div>
+</div>
+
+<label for="out">Reply</label>
+<textarea id="out" readonly></textarea>
+<button id="copy" type="button">Copy reply</button>
+<span id="msg" class="note"></span>
+
+<script>
+(function(){
+  var ids=["scenario","customer","order","tracking","date","store","agent"],el={};
+  ids.forEach(function(i){el[i]=document.getElementById(i);});
+  function v(k,fb){var x=el[k].value.trim();return x?x:fb;}
+  var T={
+    confirmed:function(f){return "Hi "+f.name+",\n\nThank you for your order "+f.order+" at "+f.store+". We have received it and it is being prepared.\n\nYou will get another email with tracking details as soon as it ships. If you need to change anything, please reply to this message as soon as possible.\n\nKind regards,\n"+f.agent;},
+    shipped:function(f){return "Hi "+f.name+",\n\nGood news: your order "+f.order+" has shipped.\n\nTracking: "+f.tracking+"\nExpected delivery: "+f.date+"\n\nTracking updates can take a few hours to appear. If anything looks wrong, just reply to this email and I will look into it.\n\nKind regards,\n"+f.agent+"\n"+f.store;},
+    delayed:function(f){return "Hi "+f.name+",\n\nThank you for your patience, and I am sorry about the delay with order "+f.order+". I checked the status, and the new expected delivery date is "+f.date+"."+(f.hasTrack?"\n\nTracking: "+f.tracking:"")+"\n\nIf it has not arrived by then, please reply and I will contact the carrier and arrange a solution for you.\n\nKind regards,\n"+f.agent+"\n"+f.store;},
+    notreceived:function(f){return "Hi "+f.name+",\n\nI am sorry your order "+f.order+" is not with you yet. Here are a few quick steps that often solve this:\n\n1. Check around the delivery address, with neighbours, and in any safe place.\n2. Check the tracking"+(f.hasTrack?": "+f.tracking:" details in your shipping email")+"\n3. Allow one more business day, since scans are sometimes updated late.\n\nIf it still has not arrived, reply to this email and I will open an investigation with the carrier and update you within 2 business days.\n\nKind regards,\n"+f.agent+"\n"+f.store;},
+    wrongitem:function(f){return "Hi "+f.name+",\n\nI am very sorry that order "+f.order+" did not arrive as expected. Thank you for letting us know.\n\nTo fix this quickly, could you please send:\n- a photo of the item and the packaging\n- a short description of the problem\n\nOnce I have these, I will arrange a replacement or refund, whichever you prefer.\n\nKind regards,\n"+f.agent+"\n"+f.store;},
+    "return":function(f){return "Hi "+f.name+",\n\nThank you for contacting us about order "+f.order+". I am happy to help with your return.\n\nPlease reply with the item(s) you would like to return and the reason. I will then send you the return instructions and let you know when the refund is processed.\n\nKind regards,\n"+f.agent+"\n"+f.store;}
+  };
+  function render(){
+    var f={name:v("customer","[customer name]"),order:v("order","[order number]"),tracking:v("tracking","[tracking link]"),date:v("date","[date]"),store:v("store","[store name]"),agent:v("agent","[your name]"),hasTrack:!!el.tracking.value.trim()};
+    document.getElementById("out").value=T[el.scenario.value](f);
+  }
+  ids.forEach(function(i){el[i].addEventListener("input",render);el[i].addEventListener("change",render);});
+  document.getElementById("copy").addEventListener("click",function(){
+    var o=document.getElementById("out");o.select();
+    try{document.execCommand("copy");document.getElementById("msg").textContent=" Copied.";}catch(e){document.getElementById("msg").textContent=" Select the text and copy it manually.";}
+  });
+  render();
+})();
+</script>
+</body>
+</html>

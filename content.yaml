@@ -327,6 +327,17 @@ portfolio:
       image: "static/img/portfolio/response-library.webp"
       track: "sample-response-library"
       track_title: "View sample (Customer Support Response Library)"
+    - title: "Order Reply Helper"
+      id: "work-order-reply-helper"
+      group: "support-ops"  # one of portfolio.groups[].id
+      short: "A small browser tool that turns an order situation into a clear, polite customer reply."
+      label: "Sample project"
+      text: "A small browser tool for common e-commerce support questions: order received, shipped, delayed, not received, wrong item and return. Pick the situation, fill in the order details and it writes a polite reply you can copy. The templates are written by me. It runs in your browser, uses no real customer data and saves nothing."
+      tools: ["HTML", "CSS", "JavaScript"]
+      link: "static/demos/order-reply-helper.html"  # a page on this site: opens in the same tab
+      link_label: "Try the reply helper"
+      track: "sample-order-reply-helper"
+      track_title: "Try the reply helper (Order Reply Helper)"
   feedback:  # one-line text link under the cards (services-extra style), opens url in a new tab; empty text hides it
     text: "Seen the samples? Tell me what would make this site better (3 minutes)"
     url: "https://docs.google.com/forms/d/e/1FAIpQLSdacdB8X1TM5an62U-kB64D28lrl4B0Tm4R6rquM5yPhlEAVQ/viewform?usp=header"
