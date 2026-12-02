@@ -246,8 +246,9 @@ def service_jsonld(content):
 # docs/static/facts.json: public facts about the work, built ONLY from the content.yaml paths listed here.
 # Path syntax: "a.b" walks into a mapping, "[]" walks every item of a list. With a tuple of field names,
 # those fields of each item are joined into one line ("role · company · dates").
-# Nothing else ever leaves content.yaml: the whole contact section (email, booking link, profiles,
-# location, languages), meta, nav, footer, ui, FAQ, page texts, links, images and tracking ids stay out.
+# Nothing else ever leaves content.yaml: from the contact section ONLY contact.languages is used (email,
+# booking link, profiles, location and the rest stay out), and meta, nav, footer, ui, FAQ, page texts,
+# links, images and tracking ids stay out.
 FACTS_ALLOW_LIST = (
     ("hero.name", None),
     ("hero.title", None),
@@ -274,6 +275,7 @@ FACTS_ALLOW_LIST = (
     ("certifications.items[]", ("name", "issuer", "date")),
     ("certifications.items[].note", None),
     ("tools.items[]", None),
+    ("contact.languages[]", None),  # the only contact field allowed
 )
 # Last line of defence: an allow-listed text that looks like an email, a phone number or a link stops the build.
 FACTS_BLOCKED = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d ()./-]{7,}\d|https?://|mailto:|tel:", re.I)

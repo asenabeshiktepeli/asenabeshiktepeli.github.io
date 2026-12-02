@@ -898,5 +898,17 @@
     "topic": "tools",
     "text": "Claude & AI assistants",
     "source": "tools.items[21]"
+  },
+  {
+    "id": "contact-languages-0",
+    "topic": "contact",
+    "text": "Turkish – Native",
+    "source": "contact.languages[0]"
+  },
+  {
+    "id": "contact-languages-1",
+    "topic": "contact",
+    "text": "English – B2 (Upper-intermediate)",
+    "source": "contact.languages[1]"
   }
 ]
