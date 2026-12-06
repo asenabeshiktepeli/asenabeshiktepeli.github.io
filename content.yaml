@@ -530,6 +530,7 @@ contact:
     - "Turkish – Native"
     - "English – B2 (Upper-intermediate)"
   calls: "Available for calls on Zoom or Google Meet"
+  request_url: "https://docs.google.com/forms/d/e/1FAIpQLSfF7MrEVSDsnGRNjo3o7679yjtF0CKHHgKA-6GtdAko6eIPqw/viewform"  # Send a quick request form; empty hides the buttons
   booking_url: "https://calendar.app.google/fwpRjwe6mynyjp12A"  # e.g. a Calendly link – empty hides every "Book a call" button
 
 # schema.org ProfessionalService (homepage JSON-LD only). Other fields come from meta, contact and services.
@@ -1096,6 +1097,7 @@ ui:
   details: "Details"  # Selected work grid cards: toggle for the full text
   whats_included: "What's included"  # Services: on phones the list is behind this toggle; empty = always open
   book_call_hero: "Book a 15-min call"
+  request_label: "Send a quick request"
   copy_email: "Copy email address"
   email_copied: "Email address copied"
   page_not_found: "Page not found"

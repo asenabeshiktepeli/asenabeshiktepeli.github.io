@@ -133,6 +133,9 @@
             <span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
           {% endif %}
+          {% if contact.request_url and ui.request_label %}
+          <a class="btn btn-ghost btn-lg" href="{{ contact.request_url }}" target="_blank" rel="noopener" data-goatcounter-click="request-form-hero" data-goatcounter-title="Request form (hero)">{{ ui.request_label }} <span aria-hidden="true">↗</span></a>
+          {% endif %}
           {% for button in buttons %}
           {% if button.href.startswith("mailto:") %}
           {{ m.email_menu(button.label, "email-menu-hero", "btn-ghost btn-lg" if booking else "btn-primary btn-lg", not booking, "start", "email-hero", "Email (hero)") }}
@@ -877,6 +880,9 @@
           <a class="btn btn-outline-light btn-lg" href="{{ contact.booking_url }}" target="_blank" rel="noopener" data-goatcounter-click="book-call-contact" data-goatcounter-title="Book a call (contact)">
             {{ ui.book_call_hero }} <span aria-hidden="true">↗</span>
           </a>
+          {% endif %}
+          {% if contact.request_url and ui.request_label %}
+          <a class="btn btn-outline-light btn-lg" href="{{ contact.request_url }}" target="_blank" rel="noopener" data-goatcounter-click="request-form-contact" data-goatcounter-title="Request form (contact)">{{ ui.request_label }} <span aria-hidden="true">↗</span></a>
           {% endif %}
         </div>
         {% endif %}
