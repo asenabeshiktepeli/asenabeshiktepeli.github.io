@@ -1048,7 +1048,7 @@ ask:
 # The panel uses the same search and messages as /ask/ (the "ask" section above for its shared texts).
 # On screens under 600px only the robot icon shows. The homepage footer text link (footer.ask_link) stays.
 ask_fab:
-  url: "/ask/"
+  url: ""  # empty hides the floating button
   label: "Ask about Asena"
   note: "verified facts only"
   aria_label: "Ask about Asena (verified facts only)"
@@ -1073,7 +1073,7 @@ footer:
     text: "10 checks before you trust an order export"
     url: "ten-checks/"
   ask_link:  # homepage footer: plain link to the /ask/ page, after the 10 checks link; empty text hides it
-    text: "Ask about Asena"
+    text: ""
     url: "ask/"
 
 # Interface labels only (buttons, menus, small headings) – no information claims.
