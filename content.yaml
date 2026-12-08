@@ -1160,6 +1160,16 @@ data_page:
         - "NBA career length: accuracy 0.690, only about 7 points above always predicting the majority class."
       url: "https://github.com/asenabeshiktepeli/ml-practice-three-datasets"
       link_label: "Notebooks on GitHub"
+    - title: "Tableau dashboards"
+      tag: "Course and public data · Tableau Public"
+      text: "Eight published dashboards and stories. One per topic:"
+      points:
+        - "Salifort Motors HR Analysis: departures by department, salary and hours."
+        - "NYC Taxi EDA: trip distance against total fare."
+        - "Seoul Bike Rental Analysis: rentals and the effect of holidays (2017-2018)."
+        - "U.S. Lightning Strike Analysis (2009-2018): a story across dashboards."
+      url: "https://public.tableau.com/app/profile/asena.beshiktepeli/vizzes"
+      link_label: "All dashboards on Tableau Public"
   case:
     title: "Case: testing a trend claim"
     blocks:
