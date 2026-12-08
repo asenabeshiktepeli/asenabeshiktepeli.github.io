@@ -105,13 +105,17 @@ function builtPages(dir = DOCS) {
 }
 const FAB = /<a class="ask-fab"[\s\S]*?<\/a>/g;
 
-test("floating Ask button: once on every page except /ask/, as a plain link to /ask/", () => {
+// The button, chat panel and footer link are shown only when ask_fab.url in content.yaml is not empty.
+const ASK_HIDDEN = contentValue("ask_fab", "url") === "";
+
+test("floating Ask button: once on every page except /ask/ when shown; on no page when hidden", () => {
   const pages = builtPages();
   assert.ok(pages.length >= 9, `expected the built pages, found ${pages.length}`);
   for (const file of pages) {
     const html = fs.readFileSync(file, "utf8");
     const fabs = html.match(FAB) || [];
     const isAsk = path.relative(DOCS, file).replace(/\\/g, "/") === "ask/index.html";
+    if (ASK_HIDDEN) { assert.equal(fabs.length, 0, path.relative(DOCS, file)); continue; }
     assert.equal(fabs.length, isAsk ? 0 : 1, path.relative(DOCS, file));
     if (!isAsk) {
       assert.match(fabs[0], /^<a class="ask-fab" href="\/ask\/" aria-label="Ask about Asena \(verified facts only\)">/);
@@ -121,7 +125,8 @@ test("floating Ask button: once on every page except /ask/, as a plain link to /
 
 // Scope: only the button element itself (<a class="ask-fab">…</a>). The chat panel's <script> tags are
 // separate elements elsewhere on the page and are checked in the chat panel tests below.
-test("floating Ask button (the <a> element itself): inline SVG robot, no script, no tracking, no contact data", () => {
+test("floating Ask button (the <a> element itself): inline SVG robot, no script, no tracking, no contact data", (t) => {
+  if (ASK_HIDDEN) { t.skip("Ask button hidden in content.yaml"); return; }
   const fab = fs.readFileSync(path.join(DOCS, "index.html"), "utf8").match(FAB)[0];
   assert.match(fab, /<svg[^>]*aria-hidden="true"/);
   assert.match(fab, /stroke="currentColor"/);
@@ -217,7 +222,8 @@ test("chat (c): only one fetch, to the passages file; no other network call, sto
   }
 });
 
-test("chat (d): panel texts come from content.yaml, not from base.html or chat.js", () => {
+test("chat (d): panel texts come from content.yaml, not from base.html or chat.js", (t) => {
+  if (ASK_HIDDEN) { t.skip("chat panel hidden in content.yaml"); return; }
   const home = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
   const panel = home.match(/<div class="ask-chat"[\s\S]*?<\/form>\s*<\/div>/)[0];
   const base = fs.readFileSync(path.join(ROOT, "templates", "base.html"), "utf8").replace(/\{#[\s\S]*?#\}/g, "");
@@ -242,7 +248,16 @@ test("chat (d): panel texts come from content.yaml, not from base.html or chat.j
   assert.ok(!/<input[^>]*\sname=/.test(panel), "the question field has no name");
 });
 
-test("chat scripts: ask-core.js and chat.js (defer, same site) on every page except /ask/", () => {
+test("chat scripts: ask-core.js and chat.js (defer, same site) on every page except /ask/; none when hidden", () => {
+  if (ASK_HIDDEN) {
+    for (const file of builtPages()) {
+      const html = fs.readFileSync(file, "utf8");
+      const rel = path.relative(DOCS, file).replace(/\\/g, "/");
+      assert.ok(!/static\/chat\.js/.test(html), `${rel}: no chat.js while the chat is hidden`);
+      assert.ok(!/data-ask-chat/.test(html), `${rel}: no chat panel while the chat is hidden`);
+    }
+    return;
+  }
   for (const file of builtPages()) {
     const html = fs.readFileSync(file, "utf8");
     const rel = path.relative(DOCS, file).replace(/\\/g, "/");
@@ -260,13 +275,14 @@ test("chat scripts: ask-core.js and chat.js (defer, same site) on every page exc
   }
 });
 
-test("/ask/ is public: in the sitemap, no noindex, linked once from the homepage footer", () => {
+test("/ask/ is public: in the sitemap, no noindex; linked once from the homepage footer unless hidden", () => {
   const html = fs.readFileSync(path.join(ROOT, "docs", "ask", "index.html"), "utf8");
   assert.ok(!/<meta name="robots"[^>]*noindex/i.test(html), "no noindex on /ask/");
   const sitemap = fs.readFileSync(path.join(ROOT, "docs", "sitemap.xml"), "utf8");
   assert.match(sitemap, /<loc>https:\/\/asenabeshiktepeli\.github\.io\/ask\/<\/loc>/);
   const home = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
   const links = home.match(/<a href="ask\/">[^<]*<\/a>/g) || [];
+  if (ASK_HIDDEN) { assert.equal(links.length, 0, "no link to ask/ on the homepage while it is hidden"); return; }
   assert.equal(links.length, 1, "exactly one link to ask/ on the homepage");
   const footer = home.slice(home.indexOf('<footer class="site-footer">'), home.indexOf("</footer>", home.indexOf('<footer class="site-footer">')));
   assert.ok(footer.includes('<a href="ask/">Ask about Asena</a>'), "the link sits in the footer, with the text from content.yaml");
