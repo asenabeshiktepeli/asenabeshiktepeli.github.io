@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+
+{# /data/: data work overview for data hiring managers. Texts: content.yaml "data_page".
+   Same layout and stylesheets as /support-quality-lab/. No page script. #}
+{% set dp = data_page %}
+
+{% block head_end %}
+  <link rel="stylesheet" href="{{ root }}static/css/ai-ready.css">
+  <link rel="stylesheet" href="{{ root }}static/css/case-page.css">
+{% endblock %}
+
+{% block body %}
+{% if ui.skip_to_content %}<a class="skip-link" href="#projects">{{ ui.skip_to_content }}</a>{% endif %}
+<header class="site-header is-scrolled">
+  <nav class="bar bar-simple container" aria-label="Main">
+    <a class="brand" href="{{ root }}" translate="no">
+      {{ m.brand_mark() }}
+      <span class="brand-name">{{ nav.brand }}</span>
+    </a>
+  </nav>
+</header>
+
+<main class="ai-page">
+
+  <section class="ai-intro" aria-labelledby="dp-title">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grid-lines"></span></div>
+    <div class="container ai-intro-inner">
+      {% if dp.label %}<span class="badge">{{ dp.label }}</span>{% endif %}
+      <h1 class="ai-title" id="dp-title">{{ dp.title }}</h1>
+      {% if dp.lead %}<p class="ai-lead">{{ dp.lead }}</p>{% endif %}
+      <div class="ai-actions">
+        {% if dp.cv and dp.cv.url %}<a class="btn btn-primary btn-sm" href="{{ root }}{{ dp.cv.url }}" download
+           data-goatcounter-click="data-cv" data-goatcounter-title="Data CV download">{{ dp.cv.label }} <span aria-hidden="true">↓</span></a>{% endif %}
+        {% if dp.github and dp.github.url %}<a class="btn btn-ghost btn-sm" href="{{ dp.github.url }}" target="_blank" rel="noopener">{{ dp.github.label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if dp.projects %}
+  <section class="ai-section ai-soft" id="projects" aria-labelledby="projects-title">
+    <div class="container ai-narrow">
+      <h2 class="section-title sql-section-title" id="projects-title">{{ dp.projects_title }}</h2>
+      <ol class="ai-fixes">
+        {% for p in dp.projects %}
+        <li class="ai-fix">
+          <h3 class="ai-fix-title"><span class="ai-q-num" aria-hidden="true">{{ loop.index }}</span>{{ p.title }}</h3>
+          {% if p.tag %}<p class="sql-text"><em>{{ p.tag }}</em></p>{% endif %}
+          <p>{{ p.text }}</p>
+          {% if p.points %}<div class="ai-md sql-text"><ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+          {% if p.url %}<p><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.link_label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if dp.case %}
+  <section class="ai-section" id="case" aria-labelledby="case-title">
+    <div class="container ai-narrow">
+      <h2 class="section-title sql-section-title" id="case-title">{{ dp.case.title }}</h2>
+      {% for block in dp.case.blocks %}
+      <h3 class="sql-chart-title">{{ block.heading }}</h3>
+      {% if block.text %}<p class="sql-text">{{ block.text }}</p>{% endif %}
+      {% if block.points %}<div class="ai-md sql-text"><ul>{% for x in block.points %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if dp.principles %}
+  <section class="ai-section ai-soft" aria-labelledby="principles-title">
+    <div class="container ai-narrow">
+      <h2 class="section-title sql-section-title" id="principles-title">{{ dp.principles_title }}</h2>
+      <div class="ai-md sql-text"><ul>{% for x in dp.principles %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if contact.email and dp.email_label %}
+  <section class="ai-section" aria-labelledby="dp-cta-title">
+    <div class="container ai-narrow">
+      <div class="ai-cta card">
+        <h2 class="ai-cta-title" id="dp-cta-title">{{ dp.cta_title }}</h2>
+        <div class="ai-actions">
+          <a class="btn btn-primary btn-lg" href="mailto:{{ contact.email }}?subject={{ dp.email_subject | urlencode }}"
+             data-goatcounter-click="email-data-page" data-goatcounter-title="Email (Data page)">{{ dp.email_label }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer class="not-found-footer ai-footer">
+  <div class="container ai-footer-inner">
+    <div>
+      {% if footer.copyright %}<p>{{ footer.copyright | no_translate }}</p>{% endif %}
+      {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
+    </div>
+    {% if dp.back_home %}<a href="{{ root }}"><span aria-hidden="true">←</span> {{ dp.back_home }}</a>{% endif %}
+  </div>
+</footer>
+{% endblock %}

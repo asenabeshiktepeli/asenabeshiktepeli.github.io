@@ -909,11 +909,13 @@
       {% if footer.note %}<p>{{ footer.note }}</p>{% endif %}
       {% set card_link = footer.card_link if footer.card_link and footer.card_link.text and footer.card_link.url else none %}
       {% set ten_checks_link = footer.ten_checks_link if footer.ten_checks_link and footer.ten_checks_link.text and footer.ten_checks_link.url else none %}
+      {% set data_link = footer.data_link if footer.data_link and footer.data_link.text and footer.data_link.url else none %}
       {% set ask_link = footer.ask_link if footer.ask_link and footer.ask_link.text and footer.ask_link.url else none %}
-      {% if ui.back_to_top or card_link or ten_checks_link or ask_link %}
+      {% if ui.back_to_top or card_link or ten_checks_link or ask_link or data_link %}
       <ul class="footer-links">
         {% if card_link %}<li><a href="{{ card_link.url }}">{{ card_link.text }}</a></li>{% endif %}
         {% if ten_checks_link %}<li><a href="{{ ten_checks_link.url }}">{{ ten_checks_link.text }}</a></li>{% endif %}
+        {% if data_link %}<li><a href="{{ data_link.url }}">{{ data_link.text }}</a></li>{% endif %}
         {% if ask_link %}<li><a href="{{ ask_link.url }}">{{ ask_link.text }}</a></li>{% endif %}
         {% if ui.back_to_top %}<li><a href="#top">{{ ui.back_to_top }} <span aria-hidden="true">↑</span></a></li>{% endif %}
       </ul>

@@ -1059,6 +1059,9 @@ ask_fab:
   answer_label: "From the verified facts:"  # read before each answer bubble (screen readers only)
 
 footer:
+  data_link:  # homepage footer link to /data/
+    text: "Data work"
+    url: "data/"
   cta: "Your customers, orders and data, in good hands."
   copyright: "© 2026 Asena Beshiktepeli"
   feedback:  # homepage footer, above the note; link_text inside text opens url in a new tab; empty text hides it
@@ -1115,3 +1118,67 @@ ui:
       tools: ["Trello", "Asana", "Notion"]
     - label: "Automation & data"
       tools: ["n8n", "Python", "VS Code", "SQLite", "Git & GitHub", "Claude & AI assistants"]
+
+# /data/ page: data work for data hiring managers (linked from the homepage footer and the data CV)
+data_page:
+  meta_title: "Data work – Asena Beshiktepeli"
+  meta_description: "Data projects by Asena Beshiktepeli: a tested dbt + DuckDB pipeline on real GitHub data, classification baselines with held-out evaluation, and executed ML notebooks."
+  label: "Data work"
+  title: "Data analysis and analytics engineering"
+  lead: "Small, tested pipelines in SQL and Python, reported with their limits. The first project runs on real data every morning; the others use simulated or course data and say so."
+  cv:
+    label: "Download data CV"
+    url: "static/cv/Asena_Beshiktepeli_Data_CV.pdf"
+  github:
+    label: "GitHub profile"
+    url: "https://github.com/asenabeshiktepeli"
+  projects_title: "Projects"
+  projects:
+    - title: "GitHub Data Stack"
+      tag: "Real data · runs daily · dbt, DuckDB, Python"
+      text: "A medallion pipeline (bronze/silver/gold) on my own GitHub traffic data and daily snapshots of the most-starred new GitHub repositories."
+      points:
+        - "SQL models in dbt with 26 data tests, enforced contracts on the gold tables and source freshness checks. Gold is skipped when an upstream test fails."
+        - "6 pytest unit tests for the Python loader; GitHub Actions runs pytest and the full dbt build on every push."
+        - "The first test run caught a CSV line-ending problem in the test data. I reported it to DuckDB as a reproducible issue (#29999)."
+      url: "https://github.com/asenabeshiktepeli/github-data-stack"
+      link_label: "Code on GitHub"
+    - title: "Support Copilot"
+      tag: "Simulated data · Python, scikit-learn"
+      text: "Intent and risk classification for support emails, with two baselines (keyword rules; TF-IDF + logistic regression)."
+      points:
+        - "Dev results reported with Wilson 95% intervals; the rules are flagged as in-sample and optimistic."
+        - "The test split is held out and can be scored only once per method; every final run is logged with a SHA-256 of the data."
+        - "A ticket report measures response times in business hours and SLA breach rates with intervals."
+      url: "https://github.com/asenabeshiktepeli/support-copilot"
+      link_label: "Code on GitHub"
+    - title: "ML practice on three datasets"
+      tag: "Course lab data · scikit-learn, XGBoost, Jupyter"
+      text: "Executed notebooks for a regression and two classification tasks, each compared with a simple baseline and summarised with its limits."
+      points:
+        - "Airline satisfaction: XGBoost accuracy 0.955, AUC 0.993, against 0.825 for logistic regression."
+        - "NBA career length: accuracy 0.690, only about 7 points above always predicting the majority class."
+      url: "https://github.com/asenabeshiktepeli/ml-practice-three-datasets"
+      link_label: "Notebooks on GitHub"
+  case:
+    title: "Case: testing a trend claim"
+    blocks:
+      - heading: "The claim"
+        text: "From one day of my pipeline's data, I wrote that AI-agent and MCP topics were clearly leading interest in new GitHub repositories."
+      - heading: "The check"
+        text: "I compared monthly counts of new repositories per topic from June to November with GitHub search, used React as a control topic, and counted only repositories that reached 50 stars as a measure of interest."
+      - heading: "What held and what did not"
+        points:
+          - "Held: AI-agent topics grew faster than the control topic."
+          - "Did not hold: desktop-app topics had more well-starred new repositories than the AI topics."
+          - "One topic grew 17x in a month, yet under 0.2% of those new repositories reached 50 stars. Volume is not interest."
+  principles_title: "How I work with data"
+  principles:
+    - "Test the claim before reporting it, and say which part did not hold."
+    - "Keep a held-out test set and compare against a simple baseline."
+    - "Report uncertainty, and write down what the data cannot show."
+    - "Flag unclear values for a person to decide; do not guess them."
+  cta_title: "Hiring for a data role?"
+  email_label: "Email me"
+  email_subject: "Data role"
+  back_home: "Back to homepage"
