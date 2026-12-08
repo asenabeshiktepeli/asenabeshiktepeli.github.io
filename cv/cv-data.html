@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asena Beshiktepeli – Data CV</title>
+<meta name="author" content="Asena Beshiktepeli">
+<meta name="description" content="Data CV of Asena Beshiktepeli: data analysis and analytics engineering">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<!-- Source of static/cv/Asena_Beshiktepeli_Data_CV.pdf. Make the PDF with:
+       .\.venv\Scripts\python.exe tools\make_cv.py (adapt the input to cv-data.html)
+     No phone number, street address or ID details on this page. -->
+
+<header class="cv-header">
+  <svg class="cv-logo" viewBox="0 0 39.8 32" width="39.8" height="32" aria-hidden="true" focusable="false"><g transform="translate(0.76 26) scale(0.03200)"><g fill="#1e3a8a"><path d="M171 -229 186 -257H474L481 -229ZM717 -12Q722 -12 722 -6Q722 0 717 0Q687 0 654.5 -2Q622 -4 592 -4Q558 -4 533 -2Q508 0 477 0Q473 0 473 -6Q473 -12 477 -12Q518 -12 524.5 -28.5Q531 -45 506 -94L303 -495L352 -581L153 -142Q126 -82 152 -47Q178 -12 234 -12Q239 -12 239 -6Q239 0 234 0Q204 0 179 -2Q154 -4 116 -4Q77 -4 53.5 -2Q30 0 -4 0Q-8 0 -8 -6Q-8 -12 -4 -12Q23 -12 42.5 -23.5Q62 -35 81.5 -65.5Q101 -96 126 -152L343 -629Q344 -632 352 -632.5Q360 -633 361 -629L611 -137Q635 -90 652.5 -62.5Q670 -35 685.5 -23.5Q701 -12 717 -12Z"/><path d="M966 -335 977 -353Q1046 -353 1096.5 -331Q1147 -309 1175 -270.5Q1203 -232 1203 -181Q1203 -129 1173 -87Q1143 -45 1090.5 -20.5Q1038 4 972 4Q945 4 903.5 1Q862 -2 828 -2Q792 -2 759.5 -1Q727 0 701 0Q698 0 698 -6Q698 -12 701 -12Q729 -12 744.5 -17Q760 -22 766.5 -37Q773 -52 773 -81V-544Q773 -573 767 -587.5Q761 -602 745.5 -607.5Q730 -613 702 -613Q700 -613 700 -619Q700 -625 702 -625Q728 -625 760 -623.5Q792 -622 828 -622Q857 -622 888 -625Q919 -628 951 -628Q1011 -628 1053.5 -613.5Q1096 -599 1119 -570.5Q1142 -542 1142 -499Q1142 -444 1098 -398.5Q1054 -353 966 -335ZM936 -606Q917 -606 905.5 -600Q894 -594 889.5 -580.5Q885 -567 885 -542V-346L848 -353Q881 -352 902 -351.5Q923 -351 925 -351Q979 -351 1006 -391.5Q1033 -432 1033 -490Q1033 -528 1021.5 -554Q1010 -580 988.5 -593Q967 -606 936 -606ZM955 -21Q1024 -21 1055 -56.5Q1086 -92 1086 -157Q1086 -231 1050.5 -277.5Q1015 -324 937 -324Q927 -324 903 -323.5Q879 -323 852 -318L885 -330V-81Q885 -61 889.5 -47.5Q894 -34 909 -27.5Q924 -21 955 -21Z"/></g></g><rect x="13.7" y="30" width="12.4" height="2" fill="#0e7490"/></svg>
+  <div>
+    <h1 class="cv-name">Asena Beshiktepeli</h1>
+    <p class="cv-title">Data Analyst · SQL, dbt, Python</p>
+    <p class="cv-contact">Kyrenia, Cyprus (EET, UTC+2) <span class="sep">·</span> Fully remote, flexible hours</p>
+    <p class="cv-contact"><a href="mailto:asenabeshiktepeli@gmail.com">asenabeshiktepeli@gmail.com</a> <span class="sep">·</span> <a href="https://asenabeshiktepeli.github.io/data/">asenabeshiktepeli.github.io/data</a> <span class="sep">·</span> <a href="https://www.linkedin.com/in/asena-beshiktepeli">linkedin.com/in/asena-beshiktepeli</a> <span class="sep">·</span> <a href="https://github.com/asenabeshiktepeli">github.com/asenabeshiktepeli</a></p>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Google-certified data analyst with nearly 8 years in sales and after-sales support. I build small, tested pipelines in SQL (dbt, DuckDB) and Python, and report results with their limits: held-out test sets, confidence intervals and what the data cannot show.</p>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">GitHub Data Stack<span class="entry-note"> · real data, runs daily</span></span>
+      <span class="entry-side"><a href="https://github.com/asenabeshiktepeli/github-data-stack">github.com/asenabeshiktepeli/github-data-stack</a></span>
+    </div>
+    <ul>
+      <li>dbt + DuckDB medallion pipeline (bronze/silver/gold) on my GitHub traffic data and daily GitHub trend snapshots.</li>
+      <li>SQL models with 26 data tests, enforced contracts on gold tables and source freshness checks; gold is skipped when an upstream test fails.</li>
+      <li>6 pytest unit tests for the Python loader and CI on GitHub Actions for every push. The first run caught a CSV line-ending problem in the test data, which I reported to DuckDB as a reproducible issue (duckdb/duckdb #29999).</li>
+      <li>Tested a trend claim against GitHub search data: one topic grew 17x in a month, yet under 0.2% of the new repositories reached 50 stars.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Support Copilot<span class="entry-note"> · simulated data</span></span>
+      <span class="entry-side"><a href="https://github.com/asenabeshiktepeli/support-copilot">github.com/asenabeshiktepeli/support-copilot</a></span>
+    </div>
+    <ul>
+      <li>Email intent and risk classification: keyword-rule and TF-IDF + logistic regression baselines, evaluated on a dev split with Wilson 95% intervals; the test split is held out and can be scored only once per method (logged with a SHA-256 of the data).</li>
+      <li>Ticket report: response times in business hours and SLA breach rates with intervals.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">ML practice on three datasets<span class="entry-note"> · course lab data</span></span>
+      <span class="entry-side"><a href="https://github.com/asenabeshiktepeli/ml-practice-three-datasets">github.com/asenabeshiktepeli/ml-practice-three-datasets</a></span>
+    </div>
+    <ul>
+      <li>Executed notebooks with scikit-learn and XGBoost: sales regression, airline satisfaction classification (AUC 0.993) and NBA career-length classification, compared against a majority-class baseline.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Order list cleanup<span class="entry-note"> · fictional data</span></span>
+      <span class="entry-side"><a href="https://github.com/asenabeshiktepeli/order-cleanup-sample">github.com/asenabeshiktepeli/order-cleanup-sample</a></span>
+    </div>
+    <ul>
+      <li>pandas and OpenRefine: 339 changes logged, 27 unclear items flagged instead of guessed.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">Sales &amp; After-Sales Support Consultant<span class="entry-org"> · Cagra Co LTD, Kyrenia, Cyprus</span></span>
+      <span class="entry-side">Nov 2018 – Aug 2026</span>
+    </div>
+    <ul>
+      <li>Prepared tables and reports in Excel and Google Sheets; followed up on invoices and payments in Logo Tiger 3 (ERP).</li>
+      <li>Grew the international client base by about 60% and reached 120% of internal sales targets in multiple years.</li>
+          </ul>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <p><strong>Data:</strong> SQL (dbt, DuckDB, SQLite), Python (pandas, scikit-learn, XGBoost, matplotlib, seaborn), Jupyter, Excel and Google Sheets.</p>
+  <p><strong>Practice:</strong> dbt tests and contracts, pytest, Git, GitHub Actions (CI).</p>
+  <p><strong>Statistics:</strong> train/test splits, cross-validation, Wilson intervals, baselines, F1, ROC AUC.</p>
+  <p><strong>Languages:</strong> Turkish (native) · English (B2, upper-intermediate)</p>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <ul>
+    <li><strong>Google Advanced Data Analytics Certificate</strong>, Google (Coursera) · May 2026</li>
+    <li><strong>HubSpot Service Hub Software Certified</strong>, HubSpot Academy · Nov&nbsp;2026, valid until Dec&nbsp;2027</li>
+  </ul>
+</section>
+</body>
+</html>
