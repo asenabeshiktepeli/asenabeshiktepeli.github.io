@@ -238,7 +238,7 @@
     "id": "case-study",
     "title": "case_study",
     "topic": "case_study",
-    "text": "Python workflow with a human approval step. A Python workflow I built with an AI coding assistant for my own job search: it collects new listings, scores them against my criteria, drafts a tailored email for each one and waits for my approval before anything is sent. The same pattern fits repetitive business tasks such as order follow-ups or payment reminders. Collects new items from several sources. Scores and filters them against set rules. Drafts a tailored email for each one and logs it in SQLite. Waits for my approval before anything is sent. 1,100+ automated tests (pytest). Version-controlled with Git. No email is sent without my approval. Tools: Python, SQLite, Git, pytest.",
+    "text": "Python workflow with a human approval step. A Python workflow I built with an AI coding assistant for my own job search: it collects new listings, scores them against my criteria, drafts a tailored email for each one and waits for my approval before anything is sent. The same pattern fits repetitive business tasks such as order follow-ups or payment reminders. Collects new items from several sources. Scores and filters them against set rules. Drafts a tailored email for each one and logs it in SQLite. Waits for my approval before anything is sent. Tested with pytest. Version-controlled with Git. No email is sent without my approval. Tools: Python, SQLite, Git, pytest.",
     "fact_ids": [
       "case-study-name",
       "case-study-summary",

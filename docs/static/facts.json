@@ -632,7 +632,7 @@
   {
     "id": "case-study-highlights-0",
     "topic": "case_study",
-    "text": "1,100+ automated tests (pytest)",
+    "text": "Tested with pytest",
     "source": "case_study.highlights[0]"
   },
   {

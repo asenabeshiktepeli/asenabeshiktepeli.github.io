@@ -443,7 +443,7 @@ case_study:
     - "Drafts a tailored email for each one and logs it in SQLite"
     - "Waits for my approval before anything is sent"
   highlights:
-    - "1,100+ automated tests (pytest)"
+    - "Tested with pytest"
     - "Version-controlled with Git"
     - "No email is sent without my approval"
   tech:
